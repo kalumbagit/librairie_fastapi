@@ -1,0 +1,45 @@
+{# Composant: Carte documentaire #}
+<div class="document-card animate-on-scroll">
+  <!-- Couverture -->
+  <div class="document-card-cover group">
+    <img
+      src="{{ document.cover_image or 'https://images.unsplash.com/photo-150784272343-583f20270319?w=300&h=400&fit=crop' }}"
+      alt="{{ document.title }}"
+      class="group-hover:scale-105 transition-transform duration-300"
+    />
+
+    <!-- Badge type -->
+    <span class="document-card-type">{{ document.type or 'Ouvrage' }}</span>
+
+    <!-- Bouton signet -->
+    <button
+      class="document-card-bookmark bookmark-btn"
+      data-document-id="{{ document.id }}"
+      title="Ajouter aux favoris"
+    >
+      ♡
+    </button>
+  </div>
+
+  <!-- Contenu -->
+  <div class="document-card-content">
+    <!-- Titre -->
+    <h3 class="document-card-title">{{ document.title }}</h3>
+
+    <!-- Description -->
+    <p class="document-card-description">
+      {{ document.description or 'Description non disponible' }}
+    </p>
+
+    <!-- Métadonnées -->
+    <div class="document-card-meta">
+      {% if document.author %}
+      <p class="mb-1">
+        <span class="font-semibold">Auteur:</span> {{ document.author }}
+      </p>
+      {% endif %} {% if document.collection %}
+      <p class="text-xs text-blue-600">{{ document.collection }}</p>
+      {% endif %}
+    </div>
+  </div>
+</div>

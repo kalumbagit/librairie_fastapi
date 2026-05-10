@@ -1,0 +1,131 @@
+{% extends "base.html" %} {% block title %}Recherche Avancée - Bibliothèque
+Numérique{% endblock %} {% block content %}
+<section class="py-16 min-h-screen bg-neutral-light">
+  <div class="container-custom">
+    <div class="mb-10">
+      <h1 class="section-title">Recherche Avancée</h1>
+      <p class="section-subtitle">
+        Affinez votre recherche avec des filtres précis
+      </p>
+    </div>
+
+    <!-- Formulaire de recherche avancée -->
+    <div class="bg-white rounded-xl shadow-md p-8 max-w-3xl">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Mot-clé -->
+        <div class="md:col-span-2">
+          <label class="block text-sm font-semibold text-neutral-dark mb-2">
+            Mot-clé
+          </label>
+          <input
+            type="text"
+            name="q"
+            value="{{ query or '' }}"
+            placeholder="Titre, auteur, description..."
+            class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-green"
+          />
+        </div>
+
+        <!-- Type de document -->
+        <div>
+          <label class="block text-sm font-semibold text-neutral-dark mb-2">
+            Type de document
+          </label>
+          <select
+            class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-green"
+          >
+            <option value="">Tous les types</option>
+            <option value="ouvrage">Ouvrage</option>
+            <option value="revue">Revue</option>
+            <option value="magazine">Magazine</option>
+            <option value="article">Article</option>
+            <option value="dossier">Dossier</option>
+          </select>
+        </div>
+
+        <!-- Collection / Classe -->
+        <div>
+          <label class="block text-sm font-semibold text-neutral-dark mb-2">
+            Collection
+          </label>
+          <select
+            class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-green"
+          >
+            <option value="">Toutes les collections</option>
+            {% for collection in collections %}
+            <option value="{{ collection.id }}">{{ collection.name }}</option>
+            {% else %}
+            <option value="info">Informatique</option>
+            <option value="medecine">Médecine</option>
+            <option value="droit">Droit</option>
+            <option value="sciences">Sciences</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <!-- Auteur -->
+        <div>
+          <label class="block text-sm font-semibold text-neutral-dark mb-2">
+            Auteur
+          </label>
+          <input
+            type="text"
+            name="author"
+            placeholder="Nom de l'auteur"
+            class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-green"
+          />
+        </div>
+
+        <!-- Année -->
+        <div>
+          <label class="block text-sm font-semibold text-neutral-dark mb-2">
+            Année de publication
+          </label>
+          <input
+            type="number"
+            name="year"
+            placeholder="ex: 2024"
+            min="1900"
+            max="2026"
+            class="w-full border border-gray-200 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-accent-green"
+          />
+        </div>
+      </div>
+
+      <!-- Boutons -->
+      <div class="flex gap-4 mt-8">
+        <button class="btn-primary flex items-center gap-2">
+          <svg
+            class="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          Rechercher
+        </button>
+        <button class="btn-secondary">Réinitialiser</button>
+      </div>
+    </div>
+
+    <!-- Résultats -->
+    {% if results is defined %}
+    <div class="mt-12">
+      <h2 class="section-title">Résultats</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+        {% for doc in results %} {% set document = doc %} {% include
+        "components/document_card.html" %} {% else %}
+        <p class="text-gray-500 col-span-4">Aucun résultat trouvé.</p>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

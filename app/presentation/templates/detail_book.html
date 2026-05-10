@@ -1,0 +1,789 @@
+{# ══════════════════════════════════════════════════════════════ PAGE DÉTAIL
+DOCUMENT — style Cairn.info Variables attendues : document (objet), articles
+(liste) ══════════════════════════════════════════════════════════════ #} {%
+extends "base.html" %} {% block content %} {# ── Breadcrumb (bandeau sombre) ──
+#}
+<div class="bg-primary">
+  <div class="container-custom px-5 md:px-10">
+    <div class="py-3 text-white text-sm leading-5 flex items-center gap-1">
+      <a
+        href="/catalogue"
+        class="hover:underline text-white/80 hover:text-white transition-colors"
+        >Catalogue</a
+      >
+      <svg
+        class="w-2.5 h-2.5 text-white/50 shrink-0"
+        fill="currentColor"
+        viewBox="0 0 320 512"
+      >
+        <path
+          d="M305 239c9.4 9.4 9.4 24.6 0 33.9L113 465c-9.4 9.4-24.6 9.4-33.9 0s-9.4-24.6 0-33.9l175-175L79 81c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0L305 239z"
+        />
+      </svg>
+      {% if document.collection %}
+      <a
+        href="/collection/{{ document.collection_id }}"
+        class="hover:underline text-white/80 hover:text-white transition-colors font-bold font-serif text-base"
+      >
+        {{ document.collection }}
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{# ── Header document (fond blanc arrondi sur fond sombre) ── #}
+<div class="bg-primary">
+  <div class="container-custom px-5 md:px-10">
+    <div class="bg-white rounded-t-2xl p-5 pb-6">
+      <div
+        class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-center lg:text-left"
+      >
+        {# Colonne gauche : couverture + méta #}
+        <div class="flex flex-col col-span-12 lg:col-span-9 lg:flex-row gap-5">
+          {# Couverture #}
+          <div class="shrink-0 mb-4 lg:mb-0">
+            <div
+              class="w-[95px] mx-auto lg:mx-0 border border-gray-300 rounded-md overflow-hidden bg-gray-100 flex items-center justify-center"
+              style="min-height: 130px"
+            >
+              {% if document.cover_url %}
+              <img
+                class="w-full object-cover"
+                loading="lazy"
+                src="{{ document.cover_url }}"
+                alt="Couverture — {{ document.title }}"
+              />
+              {% else %}
+              <span class="text-3xl">📄</span>
+              {% endif %}
+            </div>
+          </div>
+
+          {# Métadonnées #}
+          <div class="grow">
+            {# Badge type #}
+            <div
+              class="flex items-center justify-center lg:justify-start mb-1 text-xs leading-4 font-bold text-primary"
+            >
+              <span>
+                {% if document.type == 'Revue' %}
+                <svg
+                  class="inline w-3.5 h-3.5 mr-1 align-text-bottom"
+                  fill="currentColor"
+                  viewBox="0 0 576 512"
+                >
+                  <path
+                    d="M156 32C100.6 32 48.8 46.6 27.1 53.6C10.3 59 0 74.5 0 91.1L0 403.5c0 26.1 24 44.2 48 40.2c19.8-3.3 54.8-7.7 100-7.7c54 0 97.5 25.5 112.5 35.6c7.5 5 16.8 8.4 27 8.4c11.5 0 21.6-4.2 29.3-9.9C330.2 460.3 369.1 436 428 436c47.7 0 80.5 4 99 7.2c23.9 4.1 49-13.8 49-40.6l0-311.5c0-16.5-10.3-32.1-27.1-37.5C527.2 46.6 475.4 32 420 32c-36.8 0-71.8 6.4-97.4 12.7c-12.8 3.2-23.5 6.3-30.9 8.7l-3.7 1.2-3.7-1.2c-7.5-2.4-18.1-5.5-30.9-8.7C227.8 38.4 192.8 32 156 32z"
+                  />
+                </svg>
+                Numéro de revue {% elif document.type == 'Ouvrage' %}
+                <svg
+                  class="inline w-3.5 h-3.5 mr-1 align-text-bottom"
+                  fill="currentColor"
+                  viewBox="0 0 448 512"
+                >
+                  <path
+                    d="M0 88C0 39.4 39.4 0 88 0L392 0c30.9 0 56 25.1 56 56l0 288c0 22.3-13.1 41.6-32 50.6l0 69.4 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24L80 512c-44.2 0-80-35.8-80-80l0-344z"
+                  />
+                </svg>
+                Ouvrage {% elif document.type == 'Magazine' %}
+                <svg
+                  class="inline w-3.5 h-3.5 mr-1 align-text-bottom"
+                  fill="currentColor"
+                  viewBox="0 0 576 512"
+                >
+                  <path
+                    d="M156 32C100.6 32 48.8 46.6 27.1 53.6C10.3 59 0 74.5 0 91.1L0 403.5c0 26.1 24 44.2 48 40.2c19.8-3.3 54.8-7.7 100-7.7c54 0 97.5 25.5 112.5 35.6c7.5 5 16.8 8.4 27 8.4c11.5 0 21.6-4.2 29.3-9.9C330.2 460.3 369.1 436 428 436c47.7 0 80.5 4 99 7.2c23.9 4.1 49-13.8 49-40.6l0-311.5c0-16.5-10.3-32.1-27.1-37.5C527.2 46.6 475.4 32 420 32c-36.8 0-71.8 6.4-97.4 12.7c-12.8 3.2-23.5 6.3-30.9 8.7l-3.7 1.2-3.7-1.2c-7.5-2.4-18.1-5.5-30.9-8.7C227.8 38.4 192.8 32 156 32z"
+                  />
+                </svg>
+                Numéro de magazine {% else %}
+                <svg
+                  class="inline w-3.5 h-3.5 mr-1 align-text-bottom"
+                  fill="currentColor"
+                  viewBox="0 0 384 512"
+                >
+                  <path
+                    d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128z"
+                  />
+                </svg>
+                {{ document.type | default('Document') }} {% endif %}
+              </span>
+            </div>
+
+            {# Titre & sous-titre #}
+            <div class="font-serif">
+              <h1 class="font-light text-4xl leading-10 mb-1">
+                {{ document.title }}
+              </h1>
+              {% if document.subtitle %}
+              <h2 class="font-bold text-xl font-normal leading-6 mb-2">
+                {{ document.subtitle }}
+              </h2>
+              {% endif %}
+            </div>
+
+            {# Auteurs #} {% if document.authors %}
+            <ul class="font-serif font-bold leading-5 mb-1 text-sm">
+              {% for author in document.authors %}
+              <li class="inline">
+                {% if loop.first %}Par {% elif loop.last %} et {% else %}, {%
+                endif %}
+                <a
+                  href="/auteur/{{ author.id }}"
+                  class="text-primary hover:underline font-bold"
+                  >{{ author.name }}</a
+                >
+              </li>
+              {% endfor %}
+            </ul>
+            {% endif %} {# Référence collection #}
+            <p class="leading-5 text-sm mt-1">
+              {% if document.collection %}
+              <a
+                href="/collection/{{ document.collection_id }}"
+                class="text-primary hover:underline font-bold"
+              >
+                {{ document.collection }}
+              </a>
+              <br />
+              {% endif %} {% if document.volume %}{{ document.volume }}&nbsp;{%
+              endif %} {% if document.issue %}n°&nbsp;{{ document.issue }}{%
+              endif %} {% if document.year %}<br />{{ document.year }}{% endif
+              %} {% if document.publisher %}
+              <br />
+              <a
+                href="/editeur/{{ document.publisher_id }}"
+                class="text-primary hover:underline"
+                >{{ document.publisher }}</a
+              >
+              {% endif %} {% if document.pages %}<br />{{ document.pages }}
+              pages{% endif %}
+            </p>
+          </div>
+        </div>
+
+        {# Colonne droite : actions #}
+        <div
+          class="flex flex-col col-span-12 lg:col-span-3 items-center lg:items-end gap-3 max-w-md mx-auto lg:mx-0"
+        >
+          <div class="flex items-center gap-3 mt-auto">
+            {# Bouton marque-page #}
+            <button
+              class="text-primary hover:text-primary-light transition-colors"
+              aria-label="Ajouter à la liste de lecture"
+            >
+              <span
+                class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+              >
+                <svg
+                  class="w-[18px] h-[18px]"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 384 512"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M0 48C0 21.5 21.5 0 48 0l0 48 0 393.4 130.1-92.9c8.3-6 19.6-6 27.9 0L336 441.4 336 48 48 48 48 0 336 0c26.5 0 48 21.5 48 48l0 440c0 9-5 17.2-13 21.3s-17.6 3.4-24.9-1.8L192 397.5 37.9 507.5c-7.3 5.2-16.9 5.9-24.9 1.8S0 497 0 488L0 48z"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            {# Bouton citer #}
+            <button
+              class="text-primary hover:text-primary-light transition-colors"
+              aria-label="Citer ce document"
+              onclick="
+                document
+                  .getElementById('modal-citation')
+                  .classList.remove('hidden')
+              "
+            >
+              <span
+                class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+              >
+                <svg
+                  class="w-[18px] h-[18px]"
+                  fill="currentColor"
+                  viewBox="0 0 512 512"
+                >
+                  <path
+                    d="M208 416c0-26.5-21.5-48-48-48l-96 0c-8.8 0-16-7.2-16-16L48 64c0-8.8 7.2-16 16-16l384 0c8.8 0 16 7.2 16 16l0 288c0 8.8-7.2 16-16 16l-138.7 0c-10.4 0-20.5 3.4-28.8 9.6L208 432l0-16zm-.2 76.2l.2-.2 101.3-76L448 416c35.3 0 64-28.7 64-64l0-288c0-35.3-28.7-64-64-64L64 0C28.7 0 0 28.7 0 64L0 352c0 35.3 28.7 64 64 64l48 0 48 0 0 48 0 4 0 .3 0 6.4 0 21.3c0 6.1 3.4 11.6 8.8 14.3s11.9 2.1 16.8-1.5L202.7 496l5.1-3.8z"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            {# Bouton statistiques #}
+            <button
+              class="text-primary hover:text-primary-light transition-colors"
+              aria-label="Statistiques"
+            >
+              <span
+                class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors"
+              >
+                <svg
+                  class="w-[18px] h-[18px]"
+                  fill="currentColor"
+                  viewBox="0 0 512 512"
+                >
+                  <path
+                    d="M500 89c13.8-11 16-31.2 5-45s-31.2-16-45-5L319.4 151.5 211.2 70.4c-11.7-8.8-27.8-8.5-39.2 .6L12 199c-13.8 11-16 31.2-5 45s31.2 16 45 5L192.6 136.5l108.2 81.1c11.7 8.8 27.8 8.5 39.2-.6L500 89zM160 256l0 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-192c0-17.7-14.3-32-32-32s-32 14.3-32 32zM32 352l0 96c0 17.7 14.3 32 32 32s32-14.3 32-32l0-96c0-17.7-14.3-32-32-32s-32 14.3-32 32zm288-64c-17.7 0-32 14.3-32 32l0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-128c0-17.7-14.3-32-32-32zm96-32l0 192c0 17.7 14.3 32 32 32s32-14.3 32-32l0-192c0-17.7-14.3-32-32-32s-32 14.3-32 32z"
+                  />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{# ── Sticky tabs ── #}
+<div
+  class="bg-white border-b border-gray-200 sticky top-[var(--banner-height,64px)] z-20 overflow-x-auto"
+>
+  <div class="container-custom px-5 md:px-10">
+    <nav
+      class="flex flex-row gap-1 whitespace-nowrap overflow-x-auto scrollbar-hide"
+      role="tablist"
+    >
+      {# Tab Sommaire (actif par défaut) #}
+      <a
+        href="#sommaire"
+        class="flex items-center gap-1.5 px-3 py-3 text-base font-bold text-primary border-b-2 border-primary leading-5 shrink-0"
+        role="tab"
+        aria-selected="true"
+      >
+        <svg
+          class="hidden md:inline w-[18px] h-[18px]"
+          fill="currentColor"
+          viewBox="0 0 512 512"
+        >
+          <path
+            d="M24 56c0-13.3 10.7-24 24-24l32 0c13.3 0 24 10.7 24 24l0 120 16 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-80 0c-13.3 0-24-10.7-24-24s10.7-24 24-24l16 0 0-96-8 0C34.7 80 24 69.3 24 56z"
+          />
+        </svg>
+        Sommaire
+      </a>
+
+      {# Tab Résumé #} {% if document.abstract %}
+      <a
+        href="#resume"
+        class="flex items-center gap-1.5 px-3 py-3 text-base font-bold text-primary border-b-2 border-transparent hover:bg-gray-100 rounded-md leading-5 shrink-0 transition-colors"
+      >
+        Résumé
+      </a>
+      {% endif %} {# Tab Accès / Achat #}
+      <a
+        href="#acces"
+        class="flex items-center gap-1.5 px-3 py-3 text-base font-bold text-primary border-b-2 border-transparent hover:bg-gray-100 rounded-md leading-5 shrink-0 transition-colors"
+      >
+        Accès
+      </a>
+    </nav>
+  </div>
+</div>
+
+{# ════════════════════════════════════════════════════ CONTENU PRINCIPAL
+════════════════════════════════════════════════════ #}
+<div class="bg-white">
+  <div class="container-custom px-5 md:px-10 py-6 pb-20">
+    <div class="flex flex-col lg:flex-row gap-6">
+      {# ── Colonne latérale gauche : filtrer / rechercher ── #}
+      <aside class="basis-full lg:basis-2/6 shrink-0">
+        <form
+          role="search"
+          aria-label="Recherche dans ce document"
+          class="w-full mb-4"
+        >
+          <div class="relative">
+            <input
+              type="text"
+              id="doc-search"
+              placeholder=""
+              class="block w-full font-medium text-gray-900 leading-5 border border-gray-300 focus:border-primary focus:outline-none rounded-3xl ps-4 pe-10 py-2 bg-transparent peer hover:border-gray-400 transition-colors"
+            />
+            <button
+              type="submit"
+              class="absolute inset-y-0 -end-[1px]"
+              aria-label="Lancer la recherche"
+            >
+              <span
+                class="w-8 h-8 rounded-full bg-primary flex items-center justify-center mr-0.5"
+              >
+                <svg
+                  class="w-3.5 h-3.5 text-white"
+                  fill="currentColor"
+                  viewBox="0 0 512 512"
+                >
+                  <path
+                    d="M368 208A160 160 0 1 0 48 208a160 160 0 1 0 320 0zM337.1 371.1C301.7 399.2 256.8 416 208 416C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208c0 48.8-16.8 93.7-44.9 129.1L505 471c9.4 9.4 9.4 24.6 0 33.9s-24.6 9.4-33.9 0L337.1 371.1z"
+                  />
+                </svg>
+              </span>
+            </button>
+            <label
+              for="doc-search"
+              class="px-2 font-sans text-gray-500 cursor-text text-xs truncate transition-all absolute start-2 bg-white -top-2.5 max-sm:max-w-[calc(100%-3rem)]"
+            >
+              Recherche filtrée sur ce document
+            </label>
+          </div>
+        </form>
+
+        {# Infos complémentaires (visible desktop) #}
+        <div
+          class="hidden lg:block mt-4 space-y-1 text-sm text-gray-500 leading-5"
+        >
+          {% if document.published_at %}
+          <p>
+            Date de parution :
+            <span class="text-gray-800">{{ document.published_at }}</span>
+          </p>
+          {% endif %} {% if document.online_at %}
+          <p>
+            Date de mise en ligne :
+            <span class="text-gray-800">{{ document.online_at }}</span>
+          </p>
+          {% endif %} {% if document.isbn %}
+          <p>ISBN <span class="text-gray-800">{{ document.isbn }}</span></p>
+          {% else %} {# Données fictives #}
+          <p>
+            Date de parution : <span class="text-gray-800">14/04/2026</span>
+          </p>
+          <p>
+            Date de mise en ligne :
+            <span class="text-gray-800">07/05/2026</span>
+          </p>
+          <p>ISBN <span class="text-gray-800">9782111743533</span></p>
+          {% endif %}
+        </div>
+      </aside>
+
+      {# ── Colonne principale : sommaire ── #}
+      <main class="basis-full lg:basis-4/6 pb-3.5" id="sommaire" tabindex="-1">
+        <h2 class="font-bold text-xl mb-5 leading-6">Sommaire</h2>
+
+        {% if articles %} {# Grouper les articles par section #} {% set
+        current_section = namespace(value='') %} {% set sections_seen =
+        namespace(value=[]) %} {% for article in articles %} {# Afficher
+        l'en-tête de section si elle change #} {% if article.section and
+        article.section != current_section.value %} {% set current_section.value
+        = article.section %}
+        <h2 class="font-bold text-xl mt-8 leading-6 first:mt-0">
+          {{ article.section }}
+        </h2>
+        {% endif %} {# Carte article dans un bloc arrondi par section ── #} {#
+        (on ouvre le shadow-frame au premier article de la section) #}
+        <div class="shadow-sm border border-gray-100 rounded-2xl p-3 mt-5">
+          <div class="flex flex-row p-3 relative hover:bg-gray-50 rounded-xl">
+            {# Lien invisible couvrant toute la carte #}
+            <a
+              href="/document/{{ article.id }}"
+              class="absolute inset-0 z-10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
+              aria-label="{{ article.title }}"
+            ></a>
+
+            {# Meta gauche : pages + durée (desktop) #}
+            <div
+              class="basis-3/12 leading-5 text-sm text-gray-600 hidden lg:block shrink-0"
+            >
+              {% if article.pages %}
+              <span>{{ article.pages }}<br /></span>
+              {% endif %} {% if article.read_time %}
+              <span
+                class="flex items-center gap-1 text-primary text-xs font-medium mt-0.5"
+              >
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 512 512">
+                  <path
+                    d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"
+                  />
+                </svg>
+                {{ article.read_time }}
+              </span>
+              {% endif %}
+            </div>
+
+            {# Contenu droit : type + titre + auteurs #}
+            <div class="w-full lg:basis-9/12 pr-6">
+              <div
+                class="text-xs font-bold text-primary mb-0.5 flex items-center gap-1"
+              >
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 448 512">
+                  <path
+                    d="M24 40C10.7 40 0 50.7 0 64S10.7 88 24 88l240 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 40zm0 128c-13.3 0-24 10.7-24 24s10.7 24 24 24l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 168zM0 320c0 13.3 10.7 24 24 24l240 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 296c-13.3 0-24 10.7-24 24zM24 424c-13.3 0-24 10.7-24 24s10.7 24 24 24l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 424z"
+                  />
+                </svg>
+                {{ article.type | default('Article') }}
+              </div>
+
+              <div class="font-serif mt-0.5">
+                <p class="font-bold leading-5">{{ article.title }}</p>
+              </div>
+
+              {% if article.authors %}
+              <ul class="font-serif text-sm leading-5 mt-0.5">
+                {% for author in article.authors %}
+                <li class="inline">
+                  {% if loop.first %} {% if article.author_prefix %}{{
+                  article.author_prefix }} {% else %}Par {% endif %} {% elif
+                  loop.last %} et {% else %}, {% endif %}
+                  <a
+                    href="/auteur/{{ author.id }}"
+                    class="text-primary hover:underline font-bold relative z-20"
+                    >{{ author.name }}</a
+                  >
+                </li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+
+            {# Bouton marque-page #}
+            <button
+              class="absolute top-2 right-3 z-20 text-primary hover:text-primary-light transition-colors"
+              aria-label="Ajouter à la liste de lecture"
+            >
+              <svg
+                class="w-[18px] h-[18px]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 384 512"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M0 48C0 21.5 21.5 0 48 0l0 48 0 393.4 130.1-92.9c8.3-6 19.6-6 27.9 0L336 441.4 336 48 48 48 48 0 336 0c26.5 0 48 21.5 48 48l0 440c0 9-5 17.2-13 21.3s-17.6 3.4-24.9-1.8L192 397.5 37.9 507.5c-7.3 5.2-16.9 5.9-24.9 1.8S0 497 0 488L0 48z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {% endfor %} {% else %} {# ── Données fictives ── #} {% set
+        dummy_sections = [ { 'section': 'Édito', 'articles': [
+        {'id':1,'title':'Sécurité, sur tous les fronts','type':'Article de
+        magazine','pages':'Page 1','read_time':'2
+        minutes','authors':[],'author_prefix':''} ] }, { 'section': 'Politiques
+        publiques', 'articles': [ {'id':2,'title':'La laïcité comme politique
+        publique','type':'Article de magazine','pages':'Pages 5 à
+        13','read_time':'14 minutes','authors':[{'id':1,'name':'Iannis
+        Roder'}],'author_prefix':'Par'} ] }, { 'section': 'Dossier principal',
+        'articles': [ {'id':3,'title':'Une généalogie des politiques publiques
+        de sécurité','type':'Article de magazine','pages':'Pages 16 à
+        32','read_time':'26 minutes','authors':[{'id':2,'name':'Christophe
+        Soullez'}],'author_prefix':'Par'}, {'id':4,'title':'Architecture et
+        acteurs de la sécurité en France','type':'Article de
+        magazine','pages':'Pages 34 à 42','read_time':'14
+        minutes','authors':[{'id':3,'name':'Jacques de
+        Maillard'}],'author_prefix':'Par'}, {'id':5,'title':'La DGSI, acteur de
+        premier plan de la sécurité nationale','type':'Article de
+        magazine','pages':'Pages 44 à 52','read_time':'14
+        minutes','authors':[{'id':4,'name':'Céline
+        Berthon'}],'author_prefix':'Par'}, {'id':6,'title':'La politique
+        publique de la cybersécurité','type':'Article de
+        magazine','pages':'Pages 80 à 87','read_time':'12
+        minutes','authors':[{'id':5,'name':'Vincent
+        Strubel'}],'author_prefix':'Par'}, {'id':7,'title':'La sécurité au défi
+        de l\'État de droit','type':'Article de magazine','pages':'Pages 88 à
+        97','read_time':'15 minutes','authors':[{'id':6,'name':'Dominique
+        Rousseau'},{'id':7,'name':'Bertrand Mathieu'}],'author_prefix':'Débat
+        entre'} ] }, { 'section': 'Entretien', 'articles': [ {'id':8,'title':'La
+        liberté d\'expression et la sécurité de l\'information au XXIe
+        siècle','type':'Article de magazine','pages':'Pages 105 à
+        114','read_time':'15 minutes','authors':[{'id':8,'name':'Arnaud
+        Latil'}],'author_prefix':'Entretien avec'} ] } ] %} {% for group in
+        dummy_sections %}
+        <h2 class="font-bold text-xl mt-8 leading-6 first:mt-0">
+          {{ group.section }}
+        </h2>
+        <div class="shadow-sm border border-gray-100 rounded-2xl p-3 mt-3">
+          {% for art in group.articles %}
+          <div
+            class="flex flex-row p-3 relative hover:bg-gray-50 rounded-xl {% if not loop.last %}mb-1{% endif %}"
+          >
+            <a
+              href="/document/{{ art.id }}"
+              class="absolute inset-0 z-10 rounded-xl"
+              aria-label="{{ art.title }}"
+            ></a>
+
+            {# Pages + durée #}
+            <div
+              class="basis-3/12 leading-5 text-sm text-gray-600 hidden lg:block shrink-0"
+            >
+              {% if art.pages %}<span>{{ art.pages }}<br /></span>{% endif %} {%
+              if art.read_time %}
+              <span
+                class="flex items-center gap-1 text-primary text-xs font-medium mt-0.5"
+              >
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 512 512">
+                  <path
+                    d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120l0 136c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2 280 120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"
+                  />
+                </svg>
+                {{ art.read_time }}
+              </span>
+              {% endif %}
+            </div>
+
+            {# Titre + auteurs #}
+            <div class="w-full lg:basis-9/12 pr-6">
+              <div
+                class="text-xs font-bold text-primary mb-0.5 flex items-center gap-1"
+              >
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 448 512">
+                  <path
+                    d="M24 40C10.7 40 0 50.7 0 64S10.7 88 24 88l240 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 40zm0 128c-13.3 0-24 10.7-24 24s10.7 24 24 24l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 168zM0 320c0 13.3 10.7 24 24 24l240 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 296c-13.3 0-24 10.7-24 24zM24 424c-13.3 0-24 10.7-24 24s10.7 24 24 24l400 0c13.3 0 24-10.7 24-24s-10.7-24-24-24L24 424z"
+                  />
+                </svg>
+                {{ art.type }}
+              </div>
+              <div class="font-serif mt-0.5">
+                <p class="font-bold leading-5">{{ art.title }}</p>
+              </div>
+              {% if art.authors %}
+              <ul class="font-serif text-sm leading-5 mt-0.5">
+                {% for author in art.authors %}
+                <li class="inline">
+                  {% if loop.first %}{{ art.author_prefix }} {% elif loop.last
+                  %} et {% else %}, {% endif %}
+                  <a
+                    href="/auteur/{{ author.id }}"
+                    class="text-primary hover:underline font-bold relative z-20"
+                    >{{ author.name }}</a
+                  >
+                </li>
+                {% endfor %}
+              </ul>
+              {% endif %}
+            </div>
+
+            {# Bouton marque-page #}
+            <button
+              class="absolute top-2 right-3 z-20 text-primary hover:text-primary-light transition-colors"
+              aria-label="Ajouter à la liste de lecture"
+            >
+              <svg
+                class="w-[18px] h-[18px]"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 384 512"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M0 48C0 21.5 21.5 0 48 0l0 48 0 393.4 130.1-92.9c8.3-6 19.6-6 27.9 0L336 441.4 336 48 48 48 48 0 336 0c26.5 0 48 21.5 48 48l0 440c0 9-5 17.2-13 21.3s-17.6 3.4-24.9-1.8L192 397.5 37.9 507.5c-7.3 5.2-16.9 5.9-24.9 1.8S0 497 0 488L0 48z"
+                />
+              </svg>
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %} {# Infos parution (mobile) #}
+        <div
+          class="mt-6 pt-4 border-t border-gray-200 text-sm text-gray-500 leading-6 lg:hidden"
+        >
+          <p>
+            Date de parution : <span class="text-gray-800">14/04/2026</span>
+          </p>
+          <p>
+            Date de mise en ligne :
+            <span class="text-gray-800">07/05/2026</span>
+          </p>
+          <p>ISBN <span class="text-gray-800">9782111743533</span></p>
+        </div>
+
+        {% endif %}
+      </main>
+    </div>
+  </div>
+</div>
+
+{# ════════════════════════════════════════════════════ SECTION ACCÈS / ACHAT
+════════════════════════════════════════════════════ #}
+<section
+  id="acces"
+  class="py-12 bg-gray-50 border-t border-gray-200"
+  role="region"
+>
+  <div class="container-custom px-5 md:px-10 text-center">
+    <h2 class="font-light text-3xl md:text-4xl leading-10 mb-6">
+      {% if document.access_type == 'free' %} Ce document est en accès libre {%
+      elif document.access_type == 'restricted' %} Ce document est en accès
+      conditionnel {% else %} Ce numéro est en accès conditionnel {% endif %}
+    </h2>
+
+    <div
+      class="flex flex-col sm:flex-row justify-center gap-4 max-w-md mx-auto"
+    >
+      {# Carte achat #}
+      <div
+        class="flex-1 bg-white shadow-sm rounded-2xl p-5 flex flex-col text-left border border-gray-100"
+      >
+        <h3 class="font-bold text-xl text-center mb-2">
+          Acheter ce {{ document.type | default('numéro') | lower }}
+        </h3>
+        <p class="font-bold text-xl text-primary text-center mb-2">
+          {{ document.price | default('7,49') }}&nbsp;€
+        </p>
+        <p class="text-sm text-gray-500 text-center leading-5 mb-5">
+          {{ document.pages | default(135) }} pages, format électronique (HTML,
+          par article)
+        </p>
+        <div class="mt-auto flex justify-center">
+          <a
+            href="/panier/ajouter/{{ document.id }}"
+            class="inline-flex items-center gap-2 bg-primary hover:bg-primary-light text-white font-bold text-sm px-5 py-2 rounded-full transition-colors"
+          >
+            Ajouter au panier
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 576 512">
+              <path
+                d="M0 24C0 10.7 10.7 0 24 0L69.5 0c26.9 0 50 19.1 55 45.5l37 194.5 297.6 0c10.9 0 20.4-7.3 23.2-17.8L528.8 49.8c3.4-12.8 16.6-20.4 29.4-16.9s20.4 16.6 16.9 29.4L528.7 234.7c-8.5 31.4-37 53.3-69.5 53.3l-288.5 0 5.4 28.5c2.2 11.3 12.1 19.5 23.6 19.5L488 336c13.3 0 24 10.7 24 24s-10.7 24-24 24l-288.3 0c-34.6 0-64.3-24.6-70.7-58.5L77.4 54.5c-.7-3.8-4-6.5-7.9-6.5L24 48C10.7 48 0 37.3 0 24z"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {# Accès institution #}
+    <p class="mt-5 text-sm">
+      <a href="#" class="text-primary font-bold text-lg hover:underline">
+        Membre d'une institution cliente ?
+      </a>
+    </p>
+  </div>
+</section>
+
+{# ════════════════════════════════════════════════════ MODAL CITATION
+════════════════════════════════════════════════════ #}
+<div
+  id="modal-citation"
+  class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+  onclick="if (event.target === this) this.classList.add('hidden');"
+>
+  <div
+    class="bg-white rounded-[30px] shadow-xl p-6 w-full max-w-lg mx-4 relative"
+  >
+    {# Fermer #}
+    <button
+      onclick="
+        document.getElementById('modal-citation').classList.add('hidden')
+      "
+      class="absolute top-4 right-4 text-primary hover:text-primary-light"
+      aria-label="Fermer"
+    >
+      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 384 512">
+        <path
+          d="M345 137c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-119 119L73 103c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l119 119L39 375c-9.4 9.4-9.4 24.6 0 33.9s24.6 9.4 33.9 0l119-119L311 409c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-119-119L345 137z"
+        />
+      </svg>
+    </button>
+
+    <h2 class="font-bold text-xl mb-4 leading-6">Citer ce document</h2>
+
+    {# Onglets #}
+    <div
+      class="flex gap-2 border-b border-gray-200 mb-4 text-primary font-bold text-sm"
+      id="cite-tabs"
+    >
+      <button
+        onclick="showCiteTab('apa')"
+        id="tab-apa"
+        class="pb-2 border-b-2 border-primary px-1"
+      >
+        APA
+      </button>
+      <button
+        onclick="showCiteTab('mla')"
+        id="tab-mla"
+        class="pb-2 border-b-2 border-transparent px-1"
+      >
+        MLA
+      </button>
+      <button
+        onclick="showCiteTab('iso')"
+        id="tab-iso"
+        class="pb-2 border-b-2 border-transparent px-1"
+      >
+        ISO 690
+      </button>
+    </div>
+
+    {# Contenu onglets #}
+    <div id="cite-apa" class="text-sm leading-6 text-gray-800 font-serif mb-4">
+      {{ document.title | default("En sécurité ? Malaise démocratique, réponses
+      publiques.") }} ({{ document.year | default('2026') }}).
+      <em>{{ document.collection | default('Cahiers français') }}</em>, ({{
+      document.issue | default('451') }}), {{ document.url |
+      default('https://votrebibliotheque.fr/document/1') }}.
+    </div>
+    <div
+      id="cite-mla"
+      class="hidden text-sm leading-6 text-gray-800 font-serif mb-4"
+    >
+      {{ document.title | default("En sécurité ?") }}.
+      <em>{{ document.collection | default('Cahiers français') }}</em>, {{
+      document.issue | default('451') }}, {{ document.volume | default('2') }},
+      {{ document.year | default('2026') }}, {{ document.url |
+      default('https://votrebibliotheque.fr/document/1') }}.
+    </div>
+    <div
+      id="cite-iso"
+      class="hidden text-sm leading-6 text-gray-800 font-serif mb-4"
+    >
+      {{ document.year | default('2026') }}.
+      <em
+        >{{ document.title | default("En sécurité ? Malaise démocratique,
+        réponses publiques.") }}</em
+      >
+      {{ document.publisher | default('La Documentation française') }}. « {{
+      document.collection | default('Cahiers français') }} », {{ document.volume
+      | default('2026/2') }} n°&nbsp;{{ document.issue | default('451') }}. URL
+      : {{ document.url | default('https://votrebibliotheque.fr/document/1') }}.
+    </div>
+
+    <hr class="border-gray-200 mb-4" />
+
+    <div class="flex justify-end">
+      <a
+        href="/export/zotero/{{ document.id | default(1) }}"
+        class="inline-flex items-center gap-2 bg-primary hover:bg-primary-light text-white font-bold text-sm px-5 py-2 rounded-full transition-colors"
+      >
+        Zotero (.ris)
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 512 512">
+          <path
+            d="M280 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 270.1-95-95c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9L239 369c9.4 9.4 24.6 9.4 33.9 0L409 233c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-95 95L280 24z"
+          />
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+{# JS modal citation #}
+<script>
+  function showCiteTab(tab) {
+    ["apa", "mla", "iso"].forEach((t) => {
+      document
+        .getElementById("cite-" + t)
+        .classList.toggle("hidden", t !== tab);
+      document
+        .getElementById("tab-" + t)
+        .classList.toggle("border-primary", t === tab);
+      document
+        .getElementById("tab-" + t)
+        .classList.toggle("border-transparent", t !== tab);
+    });
+  }
+</script>
+
+{% endblock %}

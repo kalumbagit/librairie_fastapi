@@ -1,0 +1,16 @@
+{
+  "name": "bibliotheque-numerique",
+  "version": "1.0.0",
+  "description": "Plateforme documentaire premium",
+  "scripts": {
+    "tailwind": "tailwindcss -i ./app/presentation/web/static/css/styles.css -o ./app/presentation/web/static/css/output.css --watch",
+    "tailwind:build": "tailwindcss -i ./app/presentation/web/static/css/styles.css -o ./app/presentation/web/static/css/output.css --minify",
+    "dev": "python main.py",
+    "build": "npm run tailwind:build"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.16",
+    "postcss": "^8.4.31",
+    "tailwindcss": "^3.4.19"
+  }
+}

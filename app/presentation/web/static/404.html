@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <title>Erreur 404 - Univers perdu</title>
+    <style>
+      body {
+        margin: 0;
+        overflow: hidden;
+        font-family: "Inter", "Poppins", system-ui, sans-serif;
+        color: white;
+        background-color: #050b1a;
+      }
+
+      /* Canvas Three.js en arrière-plan */
+      canvas {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+      }
+
+      /* Contenu principal superposé */
+      .content {
+        position: relative;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        backdrop-filter: blur(4px);
+        background: radial-gradient(
+          circle at center,
+          rgba(11, 219, 242, 0.15) 0%,
+          rgba(0, 0, 0, 0.7) 100%
+        );
+        pointer-events: auto;
+      }
+
+      /* Style du chiffre 404 en 3D (CSS) avec couleurs primary */
+      .glitch-wrapper {
+        perspective: 800px;
+        margin-bottom: 1rem;
+      }
+
+      .glitch {
+        font-size: clamp(4rem, 15vw, 12rem);
+        font-weight: 900;
+        font-family: "Orbitron", monospace;
+        text-transform: uppercase;
+        position: relative;
+        text-shadow:
+          0.05em 0 0 rgba(11, 219, 242, 0.75),
+          -0.05em -0.025em 0 rgba(34, 197, 94, 0.75),
+          0.025em 0.05em 0 rgba(11, 124, 155, 0.75);
+        animation:
+          shake 0.3s infinite alternate,
+          float 3s ease-in-out infinite;
+        transform-style: preserve-3d;
+        transform: rotateX(10deg) rotateY(-5deg);
+        letter-spacing: 0.2em;
+        background: linear-gradient(135deg, #0bdbf2, #0b7c9b);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        text-shadow: 0 0 20px rgba(11, 219, 242, 0.5);
+      }
+
+      @keyframes shake {
+        0% {
+          transform: translate(1px, 1px) rotate(0deg);
+        }
+        10% {
+          transform: translate(-1px, -2px) rotate(-1deg);
+        }
+        20% {
+          transform: translate(-3px, 0px) rotate(1deg);
+        }
+        30% {
+          transform: translate(3px, 2px) rotate(0deg);
+        }
+        40% {
+          transform: translate(1px, -1px) rotate(1deg);
+        }
+        50% {
+          transform: translate(-1px, 2px) rotate(-1deg);
+        }
+        60% {
+          transform: translate(-3px, 1px) rotate(0deg);
+        }
+        70% {
+          transform: translate(3px, 1px) rotate(-1deg);
+        }
+        80% {
+          transform: translate(-1px, -1px) rotate(1deg);
+        }
+        90% {
+          transform: translate(1px, 2px) rotate(0deg);
+        }
+        100% {
+          transform: translate(1px, -2px) rotate(-1deg);
+        }
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px) rotateX(10deg) rotateY(-5deg);
+        }
+        50% {
+          transform: translateY(-20px) rotateX(8deg) rotateY(-2deg);
+        }
+        100% {
+          transform: translateY(0px) rotateX(10deg) rotateY(-5deg);
+        }
+      }
+
+      /* Message secondaire avec couleurs primary */
+      .message {
+        font-size: clamp(1rem, 5vw, 1.8rem);
+        font-weight: 300;
+        letter-spacing: 2px;
+        margin: 1rem 0;
+        text-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        background: rgba(11, 219, 242, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 0.5rem 1.5rem;
+        border-radius: 40px;
+        display: inline-block;
+        border: 1px solid rgba(11, 219, 242, 0.5);
+        animation: pulseGlow 2s infinite alternate;
+      }
+
+      @keyframes pulseGlow {
+        0% {
+          box-shadow: 0 0 5px rgba(11, 219, 242, 0.3);
+          border-color: rgba(11, 219, 242, 0.4);
+        }
+        100% {
+          box-shadow: 0 0 20px rgba(11, 219, 242, 0.8);
+          border-color: rgba(11, 219, 242, 0.9);
+        }
+      }
+
+      /* Bouton stylisé jeu avec les couleurs primary et accent-green */
+      .btn-retro {
+        margin-top: 2rem;
+        padding: 12px 28px;
+        font-size: 1.2rem;
+        font-weight: bold;
+        font-family: "Orbitron", monospace;
+        background: linear-gradient(135deg, #0bdbf2, #0b7c9b);
+        border: none;
+        border-radius: 50px;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 0 15px rgba(11, 219, 242, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        position: relative;
+        overflow: hidden;
+        z-index: 1;
+      }
+
+      .btn-retro::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.5s;
+        z-index: -1;
+      }
+
+      .btn-retro:hover::before {
+        left: 100%;
+      }
+
+      .btn-retro:hover {
+        transform: scale(1.08);
+        box-shadow: 0 0 25px #0bdbf2;
+        letter-spacing: 4px;
+      }
+
+      /* Petit texte humoristique */
+      .hint {
+        position: absolute;
+        bottom: 20px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 0.8rem;
+        opacity: 0.7;
+        font-family: monospace;
+        background: rgba(0, 0, 0, 0.5);
+        width: fit-content;
+        margin: 0 auto;
+        padding: 5px 15px;
+        border-radius: 30px;
+        backdrop-filter: blur(4px);
+        pointer-events: none;
+        z-index: 10;
+      }
+
+      .hint a {
+        color: #0bdbf2;
+        text-decoration: none;
+      }
+
+      /* Responsive ajustements */
+      @media (max-width: 768px) {
+        .btn-retro {
+          padding: 8px 20px;
+          font-size: 1rem;
+        }
+        .glitch {
+          letter-spacing: 0.1em;
+        }
+      }
+    </style>
+    <!-- Importation des polices Google -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,500;14..32,700&family=Orbitron:wght@400;900&family=Poppins:wght@300;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Canvas pour Three.js -->
+    <canvas id="bgCanvas"></canvas>
+
+    <div class="content">
+      <div class="glitch-wrapper">
+        <div class="glitch">404</div>
+      </div>
+
+      <div
+        class="message"
+        style="
+          font-size: clamp(0.8rem, 4vw, 1.2rem);
+          margin-top: 0.2rem;
+          background: rgba(0, 0, 0, 0.4);
+        "
+      >
+        La page que vous cherchez a été aspirée par un trou noir...
+      </div>
+      <button class="btn-retro" onclick="goHome()">
+        ⟳ Retour vers l'accueil ⟳
+      </button>
+    </div>
+    <div class="hint">
+      🌌 <a href="/">Exploration interrompue</a> • Code: 404 • Perdu dans
+      l'hyperespace
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.128.0/build/three.module.js"
+        }
+      }
+    </script>
+
+    <script type="module">
+      import * as THREE from "three";
+
+      // --- Configuration de la scène 3D avec style "jeu" et couleurs primary ---
+      const canvas = document.getElementById("bgCanvas");
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x050b1a);
+      scene.fog = new THREE.FogExp2(0x050b1a, 0.008);
+
+      const camera = new THREE.PerspectiveCamera(
+        75,
+        window.innerWidth / window.innerHeight,
+        0.1,
+        1000,
+      );
+      camera.position.set(0, 2, 8);
+      camera.lookAt(0, 0, 0);
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: false });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.shadowMap.enabled = true;
+
+      // --- Lumières dynamiques adaptées au thème cyan ---
+      const ambientLight = new THREE.AmbientLight(0x1a2c3c);
+      scene.add(ambientLight);
+
+      const dirLight = new THREE.DirectionalLight(0x88ccff, 1);
+      dirLight.position.set(2, 5, 3);
+      dirLight.castShadow = true;
+      dirLight.receiveShadow = true;
+      scene.add(dirLight);
+
+      const backLight = new THREE.PointLight(0x0bdbf2, 0.6);
+      backLight.position.set(-2, 1, -4);
+      scene.add(backLight);
+
+      const movingLight = new THREE.PointLight(0x22c55e, 0.7); // accent-green
+      movingLight.position.set(1, 1, 2);
+      scene.add(movingLight);
+
+      // --- Objets 3D avec couleurs harmonisées ---
+
+      // Anneau torique en cyan
+      const torusGeometry = new THREE.TorusGeometry(1.5, 0.25, 64, 200);
+      const torusMaterial = new THREE.MeshStandardMaterial({
+        color: 0x0bdbf2,
+        emissive: 0x0b7c9b,
+        roughness: 0.3,
+        metalness: 0.8,
+      });
+      const torus = new THREE.Mesh(torusGeometry, torusMaterial);
+      torus.castShadow = true;
+      scene.add(torus);
+
+      // Cube central avec effet néon
+      const boxGeo = new THREE.BoxGeometry(1.2, 1.2, 1.2);
+      const boxMat = new THREE.MeshStandardMaterial({
+        color: 0x22c55e,
+        emissive: 0x0b7c9b,
+        wireframe: false,
+      });
+      const coreCube = new THREE.Mesh(boxGeo, boxMat);
+      coreCube.castShadow = true;
+      coreCube.position.set(0, 0, 0);
+      scene.add(coreCube);
+
+      // Sphères flottantes (couleur cyan/vert)
+      const sphereGroup = [];
+      const sphereMat = new THREE.MeshStandardMaterial({
+        color: 0x0bdbf2,
+        emissive: 0x2266aa,
+      });
+      for (let i = 0; i < 30; i++) {
+        const sphere = new THREE.Mesh(
+          new THREE.SphereGeometry(0.08, 16, 16),
+          sphereMat,
+        );
+        const radius = 2.5 + Math.random() * 1.5;
+        const angle = Math.random() * Math.PI * 2;
+        const height = (Math.random() - 0.5) * 3;
+        sphere.userData = {
+          radius: radius,
+          angle: angle,
+          speed: 0.005 + Math.random() * 0.01,
+          yOffset: height,
+          ySpeed: 0.002 + Math.random() * 0.005,
+        };
+        sphere.position.x = Math.cos(angle) * radius;
+        sphere.position.z = Math.sin(angle) * radius;
+        sphere.position.y = height;
+        scene.add(sphere);
+        sphereGroup.push(sphere);
+      }
+
+      // Système de particules (étoiles cyan)
+      const particleCount = 1200;
+      const particlesGeometry = new THREE.BufferGeometry();
+      const particlePositions = new Float32Array(particleCount * 3);
+      for (let i = 0; i < particleCount; i++) {
+        particlePositions[i * 3] = (Math.random() - 0.5) * 40;
+        particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+        particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 25 - 15;
+      }
+      particlesGeometry.setAttribute(
+        "position",
+        new THREE.BufferAttribute(particlePositions, 3),
+      );
+      const particleMaterial = new THREE.PointsMaterial({
+        color: 0x0bdbf2,
+        size: 0.08,
+        transparent: true,
+        opacity: 0.6,
+      });
+      const particleSystem = new THREE.Points(
+        particlesGeometry,
+        particleMaterial,
+      );
+      scene.add(particleSystem);
+
+      // Grille au sol cyan translucide
+      const gridHelper = new THREE.GridHelper(15, 20, 0x0bdbf2, 0x2266aa);
+      gridHelper.position.y = -2.2;
+      gridHelper.material.transparent = true;
+      gridHelper.material.opacity = 0.25;
+      scene.add(gridHelper);
+
+      // Petits cubes en orbite
+      const orbitCubes = [];
+      const cubeMatOrb = new THREE.MeshStandardMaterial({
+        color: 0x22c55e,
+        emissive: 0x0b7c9b,
+      });
+      for (let i = 0; i < 8; i++) {
+        const smallBox = new THREE.Mesh(
+          new THREE.BoxGeometry(0.2, 0.2, 0.2),
+          cubeMatOrb,
+        );
+        smallBox.userData = {
+          angle: (i / 8) * Math.PI * 2,
+          radius: 2.2,
+          speed: 0.01,
+        };
+        scene.add(smallBox);
+        orbitCubes.push(smallBox);
+      }
+
+      // Animation fluide
+      let time = 0;
+
+      function animate() {
+        requestAnimationFrame(animate);
+        time += 0.012;
+
+        torus.rotation.x = Math.sin(time * 0.5) * 0.3;
+        torus.rotation.y = time * 0.5;
+        torus.rotation.z = Math.cos(time * 0.3) * 0.2;
+
+        coreCube.rotation.x = time * 0.4;
+        coreCube.rotation.y = time * 0.6;
+        const scale = 1 + Math.sin(time * 3) * 0.05;
+        coreCube.scale.set(scale, scale, scale);
+
+        movingLight.position.x = Math.sin(time) * 1.8;
+        movingLight.position.z = Math.cos(time * 1.2) * 1.8;
+        movingLight.intensity = 0.7 + Math.sin(time * 2) * 0.3;
+
+        sphereGroup.forEach((sphere) => {
+          const data = sphere.userData;
+          data.angle += data.speed;
+          const x = Math.cos(data.angle) * data.radius;
+          const z = Math.sin(data.angle) * data.radius;
+          let y = data.yOffset + Math.sin(time * 1.5 + data.radius) * 0.15;
+          sphere.position.set(x, y, z);
+        });
+
+        orbitCubes.forEach((cube, idx) => {
+          const angle = time * 1.2 + (idx * Math.PI * 2) / 8;
+          const r = 2.4;
+          cube.position.x = Math.cos(angle) * r;
+          cube.position.z = Math.sin(angle) * r;
+          cube.position.y = Math.sin(angle * 2) * 0.3;
+          cube.rotation.x = time * 2;
+          cube.rotation.y = time;
+        });
+
+        particleSystem.rotation.y = time * 0.05;
+        particleSystem.rotation.x = Math.sin(time * 0.1) * 0.1;
+
+        camera.position.x = Math.sin(time * 0.1) * 0.5;
+        camera.position.y = 2 + Math.sin(time * 0.2) * 0.1;
+        camera.lookAt(0, 0, 0);
+
+        renderer.render(scene, camera);
+      }
+
+      animate();
+
+      window.addEventListener("resize", onWindowResize, false);
+      function onWindowResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+
+      // Petite interaction : clic change l'intensité de l'anneau
+      document.body.addEventListener("click", () => {
+        torusMaterial.emissiveIntensity = 0.4 + Math.random() * 0.5;
+        boxMat.emissiveIntensity = 0.3 + Math.random() * 0.4;
+      });
+    </script>
+
+    <script>
+      function goHome() {
+        window.location.href = "/";
+      }
+      document.getElementById("bgCanvas").style.pointerEvents = "none";
+    </script>
+  </body>
+</html>

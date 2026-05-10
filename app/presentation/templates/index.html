@@ -1,0 +1,863 @@
+{% extends "base.html" %} {% block title %}Bibliothèque Numérique - Ressources
+Académiques{% endblock %} {% block content %}
+
+<!-- HERO SECTION -->
+<section
+  class="hero-background relative py-10 md:py-16 flex items-center overflow-hidden"
+>
+  <div class="absolute inset-0 pointer-events-none"></div>
+
+  <div class="container-custom relative z-10 w-full px-4 md:px-8">
+    {# ── TITRE + SÉLECTEUR DISCIPLINE ── #}
+    <div
+      class="flex flex-col md:flex-row items-center justify-center gap-3 mb-10 animate-slide-in-up"
+    >
+      <h1
+        class="text-white font-light text-2xl md:text-3xl text-center leading-snug"
+      >
+        Bibliothèque numérique en
+      </h1>
+
+      {# Select stylé pill — inspiré du jumbotron Cairn #}
+      <div class="relative" id="disciplineWrapper">
+        <button
+          id="disciplineBtn"
+          onclick="toggleDiscipline()"
+          class="group flex items-center justify-between gap-3 border border-white text-white rounded-full px-5 py-2 text-lg md:text-xl font-normal hover:bg-white hover:text-primary transition-all duration-200 min-w-[260px] sm:min-w-[320px]"
+          aria-haspopup="listbox"
+          aria-expanded="false"
+        >
+          <span
+            id="disciplineLabel"
+            class="flex-1 text-center lowercase whitespace-nowrap overflow-hidden text-ellipsis"
+          >
+            Ressources générales
+          </span>
+          <svg
+            id="disciplineChevron"
+            class="w-4 h-4 flex-shrink-0 transition-transform duration-200"
+            fill="currentColor"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M239 401c9.4 9.4 24.6 9.4 33.9 0L465 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-175 175L81 175c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9L239 401z"
+            />
+          </svg>
+        </button>
+
+        {# Dropdown des disciplines #}
+        <div
+          id="disciplineDropdown"
+          class="hidden absolute top-full left-0 w-full bg-white rounded-b-3xl shadow-xl z-20 overflow-hidden"
+          role="listbox"
+          aria-label="Sélectionner une discipline"
+        >
+          {% set disciplines = [ 'Ressources générales', 'Informatique',
+          'Médecine', 'Droit', 'Sciences Humaines', 'Sciences Naturelles',
+          'Ingénierie', 'Arts & Culture' ] %} {% for disc in disciplines %}
+          <button
+            class="discipline-option w-full text-center lowercase py-2 px-5 text-lg text-primary hover:bg-gray-50 transition-colors cursor-pointer font-medium"
+            onclick="selectDiscipline('{{ disc }}')"
+            role="option"
+          >
+            {{ disc }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    {# ── BARRE DE RECHERCHE ── #}
+    <div
+      class="max-w-2xl mx-auto mb-8 animate-slide-in-up"
+      style="animation-delay: 0.1s"
+    >
+      <div class="flex items-center gap-2" id="heroSearchWrapper">
+        {# Champ principal #}
+        <div
+          id="heroSearchBox"
+          class="flex-1 flex items-center gap-2 bg-white border border-gray-300 rounded-full px-4 h-11 transition-all focus-within:border-primary focus-within:ring-1 focus-within:ring-primary"
+        >
+          <svg
+            class="w-4 h-4 text-gray-400 flex-shrink-0"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+            />
+          </svg>
+          <input
+            id="heroSearchInput"
+            type="text"
+            placeholder="Vos mots-clés…"
+            autocomplete="off"
+            class="flex-1 outline-none text-sm text-gray-800 placeholder-gray-400 bg-transparent h-full"
+            aria-label="Rechercher dans la bibliothèque"
+            oninput="updateHeroSearch(this)"
+          />
+          <button
+            id="heroSearchSubmit"
+            disabled
+            class="w-7 h-7 rounded-full bg-primary flex items-center justify-center flex-shrink-0 opacity-40 transition-opacity disabled:cursor-not-allowed"
+            aria-label="Lancer la recherche"
+          >
+            <svg
+              class="w-3.5 h-3.5 text-white"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </button>
+        </div>
+
+        {# Bouton recherche avancée #}
+
+        <a
+          href="/recherche-avancee"
+          class="w-11 h-11 rounded-full bg-white flex items-center justify-center flex-shrink-0 hover:bg-gray-100 transition-colors shadow-sm"
+          title="Recherche avancée"
+          aria-label="Recherche avancée"
+        >
+          <svg
+            class="w-4 h-4 text-primary"
+            fill="currentColor"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M256 0c17 0 33.6 1.7 49.8 4.8c7.9 1.5 21.8 6.1 29.4 20.1c2 3.7 3.6 7.6 4.6 11.8l9.3 38.5C350.5 81 360.3 86.7 366 85l38-11.2c4-1.2 8.1-1.8 12.2-1.9c16.1-.5 27 9.4 32.3 15.4c22.1 25.1 39.1 54.6 49.9 86.3c2.6 7.6 5.6 21.8-2.7 35.4c-2.2 3.6-4.9 7-8 10L459 246.3c-4.2 4-4.2 15.5 0 19.5l28.7 27.3c3.1 3 5.8 6.4 8 10c8.2 13.6 5.2 27.8 2.7 35.4c-10.8 31.7-27.8 61.1-49.9 86.3c-5.3 6-16.3 15.9-32.3 15.4c-4.1-.1-8.2-.8-12.2-1.9L366 427c-5.7-1.7-15.5 4-16.9 9.8l-9.3 38.5c-1 4.2-2.6 8.2-4.6 11.8c-7.7 14-21.6 18.5-29.4 20.1C289.6 510.3 273 512 256 512s-33.6-1.7-49.8-4.8c-7.9-1.5-21.8-6.1-29.4-20.1c-2-3.7-3.6-7.6-4.6-11.8l-9.3-38.5c-1.4-5.8-11.2-11.5-16.9-9.8l-38 11.2c-4 1.2-8.1 1.8-12.2 1.9c-16.1 .5-27-9.4-32.3-15.4c-22-25.1-39.1-54.6-49.9-86.3c-2.6-7.6-5.6-21.8 2.7-35.4c2.2-3.6 4.9-7 8-10L53 265.7c4.2-4 4.2-15.5 0-19.5L24.2 218.9c-3.1-3-5.8-6.4-8-10C8 195.3 11 181.1 13.6 173.6c10.8-31.7 27.8-61.1 49.9-86.3c5.3-6 16.3-15.9 32.3-15.4c4.1 .1 8.2 .8 12.2 1.9L146 85c5.7 1.7 15.5-4 16.9-9.8l9.3-38.5c1-4.2 2.6-8.2 4.6-11.8c7.7-14 21.6-18.5 29.4-20.1C222.4 1.7 239 0 256 0zM218.1 51.4l-8.5 35.1c-7.8 32.3-45.3 53.9-77.2 44.6L97.9 120.9c-16.5 19.3-29.5 41.7-38 65.7l26.2 24.9c24 22.8 24 66.2 0 89L59.9 325.4c8.5 24 21.5 46.4 38 65.7l34.6-10.2c31.8-9.4 69.4 12.3 77.2 44.6l8.5 35.1c24.6 4.5 51.3 4.5 75.9 0l8.5-35.1c7.8-32.3 45.3-53.9 77.2-44.6l34.6 10.2c16.5-19.3 29.5-41.7 38-65.7l-26.2-24.9c-24-22.8-24-66.2 0-89l26.2-24.9c-8.5-24-21.5-46.4-38-65.7l-34.6 10.2c-31.8 9.4-69.4-12.3-77.2-44.6l-8.5-35.1c-24.6-4.5-51.3-4.5-75.9 0zM208 256a48 48 0 1 0 96 0 48 48 0 1 0 -96 0zm48 96a96 96 0 1 1 0-192 96 96 0 1 1 0 192z"
+            />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    {# ── PILLS DE NAVIGATION ── #} {# Deux groupes comme Cairn : fond blanc
+    (contenus principaux) | bordure blanche (autres) #}
+    <div
+      class="flex flex-wrap justify-center gap-2 animate-slide-in-up"
+      style="animation-delay: 0.2s"
+    >
+      {# Groupe 1 — fond blanc au hover #}
+      <a
+        href="/publications?tab=revues"
+        class="inline-flex items-center gap-1.5 bg-white hover:bg-primary text-primary hover:text-white font-semibold text-sm px-4 py-1.5 rounded-full shadow-sm transition-all duration-200"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 576 512">
+          <path
+            d="M156 32C100.6 32 48.8 46.6 27.1 53.6C10.3 59 0 74.5 0 91.1L0 403.5c0 26.1 24 44.2 48 40.2c19.8-3.3 54.8-7.7 100-7.7c54 0 97.5 25.5 112.5 35.6c7.5 5 16.8 8.4 27 8.4c11.5 0 21.6-4.2 29.3-9.9C330.2 460.3 369.1 436 428 436c47.7 0 80.5 4 99 7.2c23.9 4.1 49-13.8 49-40.6l0-311.5c0-16.5-10.3-32.1-27.1-37.5C527.2 46.6 475.4 32 420 32c-36.8 0-71.8 6.4-97.4 12.7c-12.8 3.2-23.5 6.3-30.9 8.7c-1.3.4-2.6.8-3.7 1.2c-1.1-.4-2.4-.8-3.7-1.2c-7.5-2.4-18.1-5.5-30.9-8.7C227.8 38.4 192.8 32 156 32zM264 97.3l0 320.6C238 404.2 196.8 388 148 388c-42.9 0-77.4 3.7-100 7.1L48 97.3C70.3 90.6 112.4 80 156 80c31.6 0 62.6 5.6 85.9 11.3c8.6 2.1 16.1 4.2 22.1 6zm48 319.2l0-319.2c6-1.8 13.5-3.9 22.1-6C357.4 85.6 388.4 80 420 80c43.6 0 85.7 10.6 108 17.3l0 297.4c-21.7-3.3-54.9-6.7-100-6.7c-51.4 0-90.8 15-116 28.6z"
+          />
+        </svg>
+        Revues
+      </a>
+
+      <a
+        href="/publications?tab=ouvrages"
+        class="inline-flex items-center gap-1.5 bg-white hover:bg-primary text-primary hover:text-white font-semibold text-sm px-4 py-1.5 rounded-full shadow-sm transition-all duration-200"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 448 512">
+          <path
+            d="M0 88C0 39.4 39.4 0 88 0L392 0c30.9 0 56 25.1 56 56l0 288c0 22.3-13.1 41.6-32 50.6l0 69.4 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24L80 512c-44.2 0-80-35.8-80-80c0-2.7.1-5.4.4-8L0 424 0 88zM80 400c-17.7 0-32 14.3-32 32s14.3 32 32 32l288 0 0-64L80 400zM48 358.7c9.8-4.3 20.6-6.7 32-6.7l312 0c4.4 0 8-3.6 8-8l0-288c0-4.4-3.6-8-8-8L88 48C65.9 48 48 65.9 48 88l0 270.7zM152 112l176 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-176 0c-13.3 0-24-10.7-24-24s10.7-24 24-24zm0 80l176 0c13.3 0 24 10.7 24 24s-10.7 24-24 24l-176 0c-13.3 0-24-10.7-24-24s10.7-24 24-24z"
+          />
+        </svg>
+        Ouvrages
+      </a>
+
+      <a
+        href="/publications?tab=magazines"
+        class="inline-flex items-center gap-1.5 bg-white hover:bg-primary text-primary hover:text-white font-semibold text-sm px-4 py-1.5 rounded-full shadow-sm transition-all duration-200"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 512 512">
+          <path
+            d="M168 80c-13.3 0-24 10.7-24 24l0 304c0 8.4-1.4 16.5-4.1 24L440 432c13.3 0 24-10.7 24-24l0-304c0-13.3-10.7-24-24-24L168 80zM72 480c-39.8 0-72-32.2-72-72L0 112C0 98.7 10.7 88 24 88s24 10.7 24 24l0 296c0 13.3 10.7 24 24 24s24-10.7 24-24l0-304c0-39.8 32.2-72 72-72l272 0c39.8 0 72 32.2 72 72l0 304c0 39.8-32.2 72-72 72L72 480z"
+          />
+        </svg>
+        Magazines
+      </a>
+
+      <a
+        href="/publications?tab=articles"
+        class="inline-flex items-center gap-1.5 bg-white hover:bg-primary text-primary hover:text-white font-semibold text-sm px-4 py-1.5 rounded-full shadow-sm transition-all duration-200"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 384 512">
+          <path
+            d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128z"
+          />
+        </svg>
+        Articles
+      </a>
+
+      {# Séparateur visuel #}
+      <div class="hidden lg:block w-px bg-white/30 self-stretch mx-1"></div>
+
+      {# Groupe 2 — bordure blanche #}
+      <a
+        href="/rencontres"
+        class="inline-flex items-center gap-1.5 border border-white text-white hover:bg-white hover:text-primary font-semibold text-sm px-4 py-1.5 rounded-full transition-all duration-200"
+      >
+        🎤 Rencontres
+      </a>
+
+      <a
+        href="/dossiers"
+        class="inline-flex items-center gap-1.5 border border-white text-white hover:bg-white hover:text-primary font-semibold text-sm px-4 py-1.5 rounded-full transition-all duration-200"
+      >
+        📂 Dossiers
+      </a>
+
+      <a
+        href="/listes"
+        class="inline-flex items-center gap-1.5 border border-white text-white hover:bg-white hover:text-primary font-semibold text-sm px-4 py-1.5 rounded-full transition-all duration-200"
+      >
+        📋 Listes
+      </a>
+    </div>
+  </div>
+</section>
+{# ══════════════════════════════════════════════════════════════ SECTION —
+RÉCEMMENT AJOUTÉS ══════════════════════════════════════════════════════════════
+#}
+<section
+  class="py-12 md:py-16 bg-white"
+  role="region"
+  aria-labelledby="recent-title"
+>
+  <div class="container-custom px-5 md:px-10">
+    {# En-tête #}
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-bold text-xl leading-6" id="recent-title">
+        Ouvrages et numéros récemment ajoutés
+      </h2>
+      <a
+        href="/recent"
+        class="hidden md:flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+      >
+        Voir tout
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
+          <path
+            d="M443.3 267.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L393.4 240 16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l377.4 0L244.7 420.7c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l176-176z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    {# Carrousel #}
+    <div class="relative" id="recentCarouselWrapper">
+      {# Flèche gauche #}
+      <button
+        onclick="scrollCarousel('recentCarousel', -1)"
+        class="absolute inset-y-0 -left-5 hidden lg:flex items-center z-10"
+        aria-label="Publications précédentes"
+      >
+        <span
+          class="w-9 h-9 rounded-full border border-gray-200 bg-white shadow-sm flex items-center justify-center hover:border-primary hover:text-primary transition-colors text-gray-400"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 512">
+            <path
+              d="M9.4 278.6c-12.5-12.5-12.5-32.8 0-45.3l128-128c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 256c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-128-128z"
+            />
+          </svg>
+        </span>
+      </button>
+
+      {# Liste défilante #}
+      <ul
+        id="recentCarousel"
+        class="flex flex-row flex-nowrap gap-2.5 overflow-x-auto pb-2 scroll-smooth"
+        style="scrollbar-width: none"
+        role="list"
+      >
+        {% for doc in recent_documents %}
+        <li class="shrink-0 py-0.5 snap-start w-3/4 sm:w-1/2 md:w-1/3 lg:w-1/4">
+          {# ── Carte document ── #}
+          <div
+            class="bg-white hover:bg-gray-50 relative shadow-sm rounded-xl p-3 flex flex-col h-full border border-gray-100 transition-colors"
+          >
+            <a
+              href="/document/{{ doc.id }}"
+              class="absolute inset-0 z-10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary"
+              aria-label="{{ doc.title }}"
+            ></a>
+            <div
+              class="flex justify-between items-start mb-1 text-xs font-bold text-primary"
+            >
+              <span>
+                {% if doc.type == 'Revue' %}
+                <svg
+                  class="inline w-3 h-3 mr-1 align-text-bottom"
+                  fill="currentColor"
+                  viewBox="0 0 576 512"
+                >
+                  <path
+                    d="M156 32C100.6 32 48.8 46.6 27.1 53.6C10.3 59 0 74.5 0 91.1L0 403.5c0 26.1 24 44.2 48 40.2c19.8-3.3 54.8-7.7 100-7.7c54 0 97.5 25.5 112.5 35.6c7.5 5 16.8 8.4 27 8.4c11.5 0 21.6-4.2 29.3-9.9C330.2 460.3 369.1 436 428 436c47.7 0 80.5 4 99 7.2c23.9 4.1 49-13.8 49-40.6l0-311.5c0-16.5-10.3-32.1-27.1-37.5C527.2 46.6 475.4 32 420 32c-36.8 0-71.8 6.4-97.4 12.7c-12.8 3.2-23.5 6.3-30.9 8.7l-3.7 1.2-3.7-1.2c-7.5-2.4-18.1-5.5-30.9-8.7C227.8 38.4 192.8 32 156 32z"
+                  />
+                </svg>
+                {% elif doc.type == 'Ouvrage' %}
+                <svg
+                  class="inline w-3 h-3 mr-1 align-text-bottom"
+                  fill="currentColor"
+                  viewBox="0 0 448 512"
+                >
+                  <path
+                    d="M0 88C0 39.4 39.4 0 88 0L392 0c30.9 0 56 25.1 56 56l0 288c0 22.3-13.1 41.6-32 50.6l0 69.4 8 0c13.3 0 24 10.7 24 24s-10.7 24-24 24L80 512c-44.2 0-80-35.8-80-80l0-344z"
+                  />
+                </svg>
+                {% else %}
+                <svg
+                  class="inline w-3 h-3 mr-1 align-text-bottom"
+                  fill="currentColor"
+                  viewBox="0 0 384 512"
+                >
+                  <path
+                    d="M0 64C0 28.7 28.7 0 64 0L224 0l0 128c0 17.7 14.3 32 32 32l128 0 0 288c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 64zm384 64l-128 0L256 0 384 128z"
+                  />
+                </svg>
+                {% endif %} {{ doc.type }}
+              </span>
+              {# Bouton favori #}
+              <button
+                class="relative z-20 text-primary hover:text-primary-light transition-colors"
+                aria-label="Ajouter à la liste de lecture"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 384 512"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M0 48C0 21.5 21.5 0 48 0l0 48 0 393.4 130.1-92.9c8.3-6 19.6-6 27.9 0L336 441.4 336 48 48 48 48 0 336 0c26.5 0 48 21.5 48 48l0 440c0 9-5 17.2-13 21.3s-17.6 3.4-24.9-1.8L192 397.5 37.9 507.5c-7.3 5.2-16.9 5.9-24.9 1.8S0 497 0 488L0 48z"
+                  />
+                </svg>
+              </button>
+            </div>
+            {# Couverture #}
+            <div
+              class="mb-2 h-[210px] bg-gray-100 rounded-md overflow-hidden border border-gray-200 flex items-center justify-center"
+            >
+              {% if doc.cover_url %}
+              <img
+                class="h-full w-full object-cover"
+                loading="lazy"
+                src="{{ doc.cover_url }}"
+                alt="{{ doc.title }}"
+              />
+              {% else %}
+              <span class="text-4xl">📄</span>
+              {% endif %}
+            </div>
+            <h3
+              class="font-bold text-sm font-serif leading-5 my-1 line-clamp-2"
+            >
+              {{ doc.title }}
+            </h3>
+            {% if doc.subtitle %}
+            <h4
+              class="font-normal text-sm font-serif leading-5 mb-1 text-gray-600 line-clamp-1"
+            >
+              {{ doc.subtitle }}
+            </h4>
+            {% endif %}
+            <div class="mt-auto pt-1">
+              <p class="font-serif text-sm leading-5 text-gray-800">
+                {{ doc.collection }}
+              </p>
+              <p class="text-xs leading-4 text-gray-500">{{ doc.author }}</p>
+            </div>
+          </div>
+        </li>
+        {% else %} {# Données fictives #} {% set dummy_recent = [
+        {'id':1,'title':"Introduction à l'IA",'subtitle':'Guide
+        complet','type':'Ouvrage','author':'Dr. Martin','collection':'Sciences
+        Informatiques','cover_url':''}, {'id':2,'title':'Journal de Physique
+        Vol. 45','subtitle':'Mécanique
+        quantique','type':'Revue','author':'Collectif','collection':'Revues
+        Scientifiques','cover_url':''}, {'id':3,'title':'Critique Littéraire
+        n°12','subtitle':'Œuvres
+        contemporaines','type':'Magazine','author':'Édition
+        2026','collection':'Littérature','cover_url':''},
+        {'id':4,'title':'Algorithmes Avancés','subtitle':'Structures de
+        données','type':'Ouvrage','author':'Prof.
+        Dupont','collection':'Informatique','cover_url':''}, ] %} {% for doc in
+        dummy_recent %}
+        <li class="shrink-0 py-0.5 snap-start w-3/4 sm:w-1/2 md:w-1/3 lg:w-1/4">
+          <div
+            class="bg-white hover:bg-gray-50 relative shadow-sm rounded-xl p-3 flex flex-col h-full border border-gray-100 transition-colors"
+          >
+            <a
+              href="/document/{{ doc.id }}"
+              class="absolute inset-0 z-10 rounded-xl"
+              aria-label="{{ doc.title }}"
+            ></a>
+            <div
+              class="flex justify-between items-start mb-1 text-xs font-bold text-primary"
+            >
+              <span>{{ doc.type }}</span>
+              <button
+                class="relative z-20 text-primary"
+                aria-label="Ajouter à la liste de lecture"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 384 512"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M0 48C0 21.5 21.5 0 48 0l0 48 0 393.4 130.1-92.9c8.3-6 19.6-6 27.9 0L336 441.4 336 48 48 48 48 0 336 0c26.5 0 48 21.5 48 48l0 440c0 9-5 17.2-13 21.3s-17.6 3.4-24.9-1.8L192 397.5 37.9 507.5c-7.3 5.2-16.9 5.9-24.9 1.8S0 497 0 488L0 48z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="mb-2 h-[210px] bg-gradient-to-br from-gray-100 to-gray-200 rounded-md border border-gray-200 flex items-center justify-center"
+            >
+              <span class="text-4xl">📄</span>
+            </div>
+            <h3 class="font-bold text-sm font-serif leading-5 my-1">
+              {{ doc.title }}
+            </h3>
+            <h4
+              class="font-normal text-sm font-serif leading-5 mb-1 text-gray-500"
+            >
+              {{ doc.subtitle }}
+            </h4>
+            <div class="mt-auto pt-1">
+              <p class="font-serif text-sm leading-5 text-gray-800">
+                {{ doc.collection }}
+              </p>
+              <p class="text-xs text-gray-500">{{ doc.author }}</p>
+            </div>
+          </div>
+        </li>
+        {% endfor %} {% endfor %}
+      </ul>
+
+      {# Flèche droite #}
+      <button
+        onclick="scrollCarousel('recentCarousel', 1)"
+        class="absolute inset-y-0 -right-5 hidden lg:flex items-center z-10"
+        aria-label="Publications suivantes"
+      >
+        <span
+          class="w-9 h-9 rounded-full border border-gray-200 bg-white shadow-sm flex items-center justify-center hover:border-primary hover:text-primary transition-colors text-gray-400"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 512">
+            <path
+              d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9S64 115.1 64 128l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"
+            />
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    {# Lien mobile #}
+    <a
+      href="/recent"
+      class="md:hidden flex justify-end items-center gap-2 mt-3 text-sm font-medium text-primary hover:underline"
+    >
+      Voir tout
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
+        <path
+          d="M443.3 267.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L393.4 240 16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l377.4 0L244.7 420.7c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l176-176z"
+        />
+      </svg>
+    </a>
+
+    <hr class="mt-10 border-gray-200" />
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════ SECTION —
+TENDANCES & POPULAIRES
+══════════════════════════════════════════════════════════════ #}
+<section
+  class="py-12 md:py-16 bg-neutral-light"
+  role="region"
+  aria-labelledby="trending-title"
+>
+  <div class="container-custom px-5 md:px-10">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="font-bold text-xl leading-6" id="trending-title">
+        Tendances &amp; Populaires
+      </h2>
+      <a
+        href="/trending"
+        class="hidden md:flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+      >
+        Voir tout
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
+          <path
+            d="M443.3 267.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L393.4 240 16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l377.4 0L244.7 420.7c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l176-176z"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <div class="relative">
+      <button
+        onclick="scrollCarousel('trendingCarousel', -1)"
+        class="absolute inset-y-0 -left-5 hidden lg:flex items-center z-10"
+        aria-label="Précédent"
+      >
+        <span
+          class="w-9 h-9 rounded-full border border-gray-200 bg-white shadow-sm flex items-center justify-center hover:border-primary hover:text-primary transition-colors text-gray-400"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 512">
+            <path
+              d="M9.4 278.6c-12.5-12.5-12.5-32.8 0-45.3l128-128c9.2-9.2 22.9-11.9 34.9-6.9s19.8 16.6 19.8 29.6l0 256c0 12.9-7.8 24.6-19.8 29.6s-25.7 2.2-34.9-6.9l-128-128z"
+            />
+          </svg>
+        </span>
+      </button>
+
+      <ul
+        id="trendingCarousel"
+        class="flex flex-row flex-nowrap gap-2.5 overflow-x-auto pb-2 scroll-smooth"
+        style="scrollbar-width: none"
+        role="list"
+      >
+        {% for doc in trending_documents %}
+        <li class="shrink-0 py-0.5 snap-start w-3/4 sm:w-1/2 md:w-1/3 lg:w-1/4">
+          <div
+            class="bg-white hover:bg-gray-50 relative shadow-sm rounded-xl p-3 flex flex-col h-full border border-gray-100 transition-colors"
+          >
+            <a
+              href="/document/{{ doc.id }}"
+              class="absolute inset-0 z-10 rounded-xl"
+              aria-label="{{ doc.title }}"
+            ></a>
+            <div
+              class="flex justify-between items-start mb-1 text-xs font-bold text-primary"
+            >
+              <span>{{ doc.type }}</span>
+              <button
+                class="relative z-20 text-primary"
+                aria-label="Ajouter à la liste de lecture"
+              >
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 384 512"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M0 48C0 21.5 21.5 0 48 0l0 48 0 393.4 130.1-92.9c8.3-6 19.6-6 27.9 0L336 441.4 336 48 48 48 48 0 336 0c26.5 0 48 21.5 48 48l0 440c0 9-5 17.2-13 21.3s-17.6 3.4-24.9-1.8L192 397.5 37.9 507.5c-7.3 5.2-16.9 5.9-24.9 1.8S0 497 0 488L0 48z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="mb-2 h-[210px] bg-gray-100 rounded-md overflow-hidden border border-gray-200 flex items-center justify-center"
+            >
+              {% if doc.cover_url %}<img
+                class="h-full w-full object-cover"
+                loading="lazy"
+                src="{{ doc.cover_url }}"
+                alt=""
+              />{% else %}<span class="text-4xl">📄</span>{% endif %}
+            </div>
+            <h3
+              class="font-bold text-sm font-serif leading-5 my-1 line-clamp-2"
+            >
+              {{ doc.title }}
+            </h3>
+            <div class="mt-auto pt-1">
+              <p class="font-serif text-sm leading-5 text-gray-800">
+                {{ doc.collection }}
+              </p>
+              <p class="text-xs text-gray-500">{{ doc.author }}</p>
+            </div>
+          </div>
+        </li>
+        {% else %} {% set dummy_trending = [ {'id':5,'title':'Cybersécurité
+        2026','type':'Ouvrage','author':'Expert
+        Security','collection':'Tech','cover_url':''}, {'id':6,'title':'IA
+        Responsable','type':'Dossier','author':'Think
+        Tank','collection':'Futur','cover_url':''},
+        {'id':7,'title':'Sustainability Report
+        2026','type':'Article','author':'Collectif','collection':'ESG','cover_url':''},
+        {'id':8,'title':'Blockchain Expliqué','type':'Ouvrage','author':'Dev
+        Lead','collection':'Web3','cover_url':''}, ] %} {% for doc in
+        dummy_trending %}
+        <li class="shrink-0 py-0.5 snap-start w-3/4 sm:w-1/2 md:w-1/3 lg:w-1/4">
+          <div
+            class="bg-white hover:bg-gray-50 relative shadow-sm rounded-xl p-3 flex flex-col h-full border border-gray-100 transition-colors"
+          >
+            <a
+              href="/document/{{ doc.id }}"
+              class="absolute inset-0 z-10 rounded-xl"
+              aria-label="{{ doc.title }}"
+            ></a>
+            <div
+              class="flex justify-between items-start mb-1 text-xs font-bold text-primary"
+            >
+              <span>{{ doc.type }}</span>
+              <button class="relative z-20 text-primary" aria-label="Ajouter">
+                <svg
+                  class="w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 384 512"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M0 48C0 21.5 21.5 0 48 0l0 48 0 393.4 130.1-92.9c8.3-6 19.6-6 27.9 0L336 441.4 336 48 48 48 48 0 336 0c26.5 0 48 21.5 48 48l0 440c0 9-5 17.2-13 21.3s-17.6 3.4-24.9-1.8L192 397.5 37.9 507.5c-7.3 5.2-16.9 5.9-24.9 1.8S0 497 0 488L0 48z"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div
+              class="mb-2 h-[210px] bg-gradient-to-br from-gray-100 to-gray-200 rounded-md border border-gray-200 flex items-center justify-center"
+            >
+              <span class="text-4xl">📄</span>
+            </div>
+            <h3 class="font-bold text-sm font-serif leading-5 my-1">
+              {{ doc.title }}
+            </h3>
+            <div class="mt-auto pt-1">
+              <p class="font-serif text-sm leading-5 text-gray-800">
+                {{ doc.collection }}
+              </p>
+              <p class="text-xs text-gray-500">{{ doc.author }}</p>
+            </div>
+          </div>
+        </li>
+        {% endfor %} {% endfor %}
+      </ul>
+
+      <button
+        onclick="scrollCarousel('trendingCarousel', 1)"
+        class="absolute inset-y-0 -right-5 hidden lg:flex items-center z-10"
+        aria-label="Suivant"
+      >
+        <span
+          class="w-9 h-9 rounded-full border border-gray-200 bg-white shadow-sm flex items-center justify-center hover:border-primary hover:text-primary transition-colors text-gray-400"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 256 512">
+            <path
+              d="M246.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-128-128c-9.2-9.2-22.9-11.9-34.9-6.9S64 115.1 64 128l0 256c0 12.9 7.8 24.6 19.8 29.6s25.7 2.2 34.9-6.9l128-128z"
+            />
+          </svg>
+        </span>
+      </button>
+    </div>
+
+    <a
+      href="/trending"
+      class="md:hidden flex justify-end items-center gap-2 mt-3 text-sm font-medium text-primary hover:underline"
+    >
+      Voir tout
+      <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
+        <path
+          d="M443.3 267.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L393.4 240 16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l377.4 0L244.7 420.7c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l176-176z"
+        />
+      </svg>
+    </a>
+
+    <hr class="mt-10 border-gray-200" />
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════ SECTION —
+COLLECTIONS CURÉES (Disciplines)
+══════════════════════════════════════════════════════════════ #}
+<section
+  class="py-12 md:py-16 bg-white"
+  role="region"
+  aria-labelledby="collections-title"
+>
+  <div class="container-custom px-5 md:px-10">
+    <h2 class="font-bold text-xl leading-6 mb-6" id="collections-title">
+      Collections curées
+    </h2>
+    <p class="text-sm text-gray-500 mb-8 -mt-4">
+      Sélections éditoriales par nos experts
+    </p>
+
+    <nav aria-label="Navigation des collections">
+      <ul class="flex flex-row flex-wrap gap-x-3 gap-y-3 list-none p-0 m-0">
+        {% for collection in featured_collections %}
+        <li>
+          <a
+            href="/collection/{{ collection.id }}"
+            class="inline-flex items-center gap-2 p-2.5 rounded-lg text-sm font-medium leading-4 shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors text-gray-800 cursor-pointer"
+          >
+            <span>{{ collection.icon | default('📚') }}</span>
+            {{ collection.name }}
+            <span class="ml-1 text-xs text-primary font-semibold"
+              >{{ collection.count | default(0) }}</span
+            >
+            <svg
+              class="w-4 h-4 text-primary ml-1"
+              fill="currentColor"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464l349.5 0c-8.9-63.3-63.3-112-129-112l-91.4 0c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3z"
+              />
+            </svg>
+          </a>
+        </li>
+        {% else %} {# Données fictives #} {% set dummy_collections = [
+        {'id':'ia','name':'Intelligence Artificielle','icon':'🔬','count':24},
+        {'id':'durable','name':'Développement Durable','icon':'🌍','count':18},
+        {'id':'litphilo','name':'Littérature &
+        Philosophie','icon':'📖','count':32}, {'id':'droit','name':'Droit &
+        Institutions','icon':'⚖️','count':15}, {'id':'sante','name':'Santé
+        publique','icon':'🏥','count':21},
+        {'id':'histoire','name':'Histoire','icon':'🏛️','count':29},
+        {'id':'socio','name':'Sociologie','icon':'👥','count':17},
+        {'id':'economie','name':'Économie','icon':'📊','count':22}, ] %} {% for
+        collection in dummy_collections %}
+        <li>
+          <a
+            href="/collection/{{ collection.id }}"
+            class="inline-flex items-center gap-2 p-2.5 rounded-lg text-sm font-medium leading-4 shadow-sm border border-gray-100 hover:bg-gray-50 transition-colors text-gray-800 cursor-pointer select-none"
+          >
+            <span>{{ collection.icon }}</span>
+            {{ collection.name }}
+            <svg
+              class="w-4 h-4 text-primary ml-1"
+              fill="currentColor"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M304 128a80 80 0 1 0 -160 0 80 80 0 1 0 160 0zM96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM49.3 464l349.5 0c-8.9-63.3-63.3-112-129-112l-91.4 0c-65.7 0-120.1 48.7-129 112zM0 482.3C0 383.8 79.8 304 178.3 304l91.4 0C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7L29.7 512C13.3 512 0 498.7 0 482.3z"
+              />
+            </svg>
+          </a>
+        </li>
+        {% endfor %} {% endfor %}
+      </ul>
+    </nav>
+
+    <hr class="mt-10 border-gray-200" />
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════ SECTION — CTA
+PREMIUM ══════════════════════════════════════════════════════════════ #}
+<section
+  class="py-14 md:py-20 bg-gradient-to-r from-primary to-primary-light"
+  role="region"
+>
+  <div class="container-custom px-5 md:px-10 text-center">
+    <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">
+      Accédez au catalogue complet
+    </h2>
+    <p class="text-white/85 text-base mb-8 max-w-xl mx-auto">
+      Débloquez l'accès illimité à toutes nos ressources avec un abonnement
+      premium
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a
+        href="/abonnements"
+        class="inline-flex items-center justify-center gap-2 bg-white text-primary font-bold text-sm px-6 py-3 rounded-full hover:bg-gray-50 transition-colors shadow-sm"
+      >
+        Découvrir les plans
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
+          <path
+            d="M443.3 267.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L393.4 240 16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l377.4 0L244.7 420.7c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l176-176z"
+          />
+        </svg>
+      </a>
+      <a
+        href="/catalogue"
+        class="inline-flex items-center justify-center gap-2 border border-white/60 text-white font-semibold text-sm px-6 py-3 rounded-full hover:bg-white/10 transition-colors"
+      >
+        Parcourir le catalogue
+      </a>
+    </div>
+  </div>
+</section>
+
+{# ══════════════════════════════════════════════════════════════ JS — Scroll
+carrousels ══════════════════════════════════════════════════════════════ #} {%
+endblock %}
+
+<script>
+  function scrollCarousel(id, direction) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const itemWidth = el.querySelector("li")?.offsetWidth || 220;
+    el.scrollBy({ left: direction * (itemWidth + 10) * 2, behavior: "smooth" });
+  }
+</script>
+<script>
+  // ── Sélecteur de discipline ───────────────────────────────────────
+  function toggleDiscipline() {
+    const btn = document.getElementById("disciplineBtn");
+    const dropdown = document.getElementById("disciplineDropdown");
+    const chevron = document.getElementById("disciplineChevron");
+    const isOpen = !dropdown.classList.contains("hidden");
+
+    dropdown.classList.toggle("hidden");
+    chevron.style.transform = isOpen ? "" : "rotate(180deg)";
+    btn.setAttribute("aria-expanded", String(!isOpen));
+
+    // Arrondi haut du bouton quand ouvert
+    btn.classList.toggle("rounded-b-none", !isOpen);
+    btn.classList.toggle("rounded-full", isOpen);
+    btn.classList.toggle("bg-white", !isOpen);
+    btn.classList.toggle("text-primary", !isOpen);
+  }
+
+  function selectDiscipline(value) {
+    document.getElementById("disciplineLabel").textContent =
+      value.toLowerCase();
+    document.getElementById("disciplineDropdown").classList.add("hidden");
+    document.getElementById("disciplineChevron").style.transform = "";
+    const btn = document.getElementById("disciplineBtn");
+    btn.classList.remove("rounded-b-none", "bg-white", "text-primary");
+    btn.classList.add("rounded-full");
+    btn.setAttribute("aria-expanded", "false");
+  }
+
+  // Fermer en cliquant ailleurs
+  document.addEventListener("click", function (e) {
+    const wrapper = document.getElementById("disciplineWrapper");
+    if (wrapper && !wrapper.contains(e.target)) {
+      document.getElementById("disciplineDropdown").classList.add("hidden");
+      document.getElementById("disciplineChevron").style.transform = "";
+      const btn = document.getElementById("disciplineBtn");
+      if (btn) {
+        btn.classList.remove("rounded-b-none", "bg-white", "text-primary");
+        btn.classList.add("rounded-full");
+        btn.setAttribute("aria-expanded", "false");
+      }
+    }
+  });
+
+  // ── Activation bouton submit selon saisie ────────────────────────
+  function updateHeroSearch(input) {
+    const submit = document.getElementById("heroSearchSubmit");
+    const hasVal = input.value.trim().length > 0;
+    submit.disabled = !hasVal;
+    submit.classList.toggle("opacity-40", !hasVal);
+    submit.classList.toggle("opacity-100", hasVal);
+  }
+</script>
