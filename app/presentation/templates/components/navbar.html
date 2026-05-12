@@ -84,16 +84,15 @@
       <div
         class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary to-primary-light flex items-center justify-center text-white text-base shadow-sm group-hover:shadow-md transition-shadow"
       >
-        📚
+        {{ app_logo }}
       </div>
       <div class="hidden sm:block leading-tight">
-        <p class="text-sm font-bold text-neutral-dark">Bibliothèque</p>
-        <p class="text-xs text-gray-500">Ressources Académiques</p>
+        <p class="text-sm font-bold text-neutral-dark">{{ app_name }}</p>
+        <p class="text-xs text-gray-500">{{ app_tagline }}</p>
       </div>
     </a>
 
-    {# ── BARRE DE RECHERCHE DESKTOP (visible à partir de md, cachée sur mobile)
-    ── #}
+    {# ── BARRE DE RECHERCHE DESKTOP ── #}
     <div id="desktopSearchBar" class="hidden md:flex flex-1 max-w-xl">
       <div
         class="flex items-center gap-2 border border-gray-300 rounded-full px-4 py-2 focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all bg-white w-full"
@@ -138,8 +137,6 @@
             />
           </svg>
         </button>
-        {# Bouton "Fermer" masqué sur desktop car la barre y est toujours
-        visible #}
         <button
           onclick="toggleDesktopSearch()"
           class="text-gray-400 hover:text-gray-600 transition-colors ml-1 md:hidden"
@@ -185,10 +182,213 @@
         </svg>
       </button>
 
-      {# Bouton connexion avec dropdown ── #}
-      <div class="relative" id="loginWrapper">
+      {# ── BOUTON CONNEXION / COMPTE (conditionnel) ── #}
+      <div class="relative" id="accountWrapper">
+        {% if current_user %} {# ── UTILISATEUR CONNECTÉ : afficher le menu
+        COMPTE ── #}
         <button
-          onclick="toggleDropdown('loginDropdown', 'menuDropdown')"
+          onclick="toggleDropdown('accountDropdown')"
+          class="inline-flex items-center gap-2 border border-gray-200 rounded-full pl-3 pr-1 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 shadow-sm transition-colors"
+          aria-label="Mon compte"
+          aria-haspopup="true"
+        >
+          <span class="hidden lg:inline text-sm">Mon compte</span>
+          <span
+            class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary text-white"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"
+              />
+            </svg>
+          </span>
+        </button>
+
+        {# Dropdown du compte utilisateur #}
+        <div
+          id="accountDropdown"
+          class="hidden absolute right-0 top-12 w-72 max-w-[calc(100vw-2rem)] sm:w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 py-2 z-50"
+          role="dialog"
+          aria-label="Menu du compte"
+        >
+          {# En-tête avec le nom de l'utilisateur #}
+          <div class="px-4 py-3 border-b border-gray-100">
+            <p class="text-sm font-semibold text-gray-900">
+              {{ current_user.first_name or current_user.username }}
+            </p>
+            <p class="text-xs text-gray-500">{{ current_user.email }}</p>
+          </div>
+
+          {# Liste des options du compte #}
+          <ul class="py-2">
+            <li>
+              <a
+                href="/parametres"
+                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                </svg>
+                Paramètres du compte
+              </a>
+            </li>
+            <li>
+              <a
+                href="/mes-listes"
+                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M4 6h16M4 10h16M4 14h16M4 18h16"
+                  />
+                </svg>
+                Mes listes
+              </a>
+            </li>
+            <li>
+              <a
+                href="/mes-suivis"
+                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  />
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                  />
+                </svg>
+                Mes suivis
+              </a>
+            </li>
+            <li>
+              <a
+                href="/mon-panier"
+                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-1.5 6M17 13l1.5 6M9 21h6"
+                  />
+                </svg>
+                Mon panier
+              </a>
+            </li>
+            <li>
+              <a
+                href="/mes-commandes"
+                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
+                  />
+                </svg>
+                Mes commandes
+              </a>
+            </li>
+            <li>
+              <a
+                href="/mes-newsletters"
+                class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-gray-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.5"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+                  />
+                </svg>
+                Mes newsletters
+              </a>
+            </li>
+          </ul>
+
+          {# Séparateur + déconnexion #}
+          <div class="border-t border-gray-100 mt-2 pt-2">
+            <a
+              href="/logout"
+              class="flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
+            >
+              <svg
+                class="w-4 h-4"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="1.5"
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                />
+              </svg>
+              Se déconnecter
+            </a>
+          </div>
+        </div>
+
+        {% else %} {# ── UTILISATEUR NON CONNECTÉ : afficher le formulaire de
+        connexion ── #}
+        <button
+          onclick="toggleDropdown('loginDropdown')"
           class="inline-flex items-center gap-2 border border-gray-200 rounded-full pl-3 pr-1 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 shadow-sm transition-colors"
           aria-label="Se connecter"
           aria-haspopup="true"
@@ -209,14 +409,13 @@
           </span>
         </button>
 
-        {# Dropdown connexion - version responsive #}
+        {# Dropdown connexion #}
         <div
           id="loginDropdown"
           class="hidden absolute right-0 top-12 w-96 max-w-[calc(100vw-2rem)] sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 p-5 sm:p-6 z-50"
           role="dialog"
           aria-label="Formulaire de connexion"
         >
-          {# Compte personnel #}
           <div>
             <div class="flex items-baseline justify-between mb-4">
               <h2 class="text-base font-bold text-gray-900">
@@ -225,14 +424,15 @@
               <p class="text-xs text-gray-400 italic">* Champs obligatoires</p>
             </div>
 
-            <div class="space-y-4">
-              {# Email #}
+            <form method="POST" action="/connexion" class="space-y-4">
               <div class="relative">
                 <input
                   type="email"
                   id="loginEmail"
+                  name="identifier"
                   placeholder=" "
                   autocomplete="email"
+                  required
                   class="peer w-full border border-gray-200 rounded-full px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all bg-transparent"
                 />
                 <label
@@ -243,13 +443,14 @@
                 </label>
               </div>
 
-              {# Mot de passe #}
               <div class="relative">
                 <input
                   type="password"
                   id="loginPassword"
+                  name="password"
                   placeholder=" "
                   autocomplete="current-password"
+                  required
                   class="peer w-full border border-gray-200 rounded-full px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all bg-transparent"
                 />
                 <label
@@ -260,7 +461,6 @@
                 </label>
               </div>
 
-              {# Rester connecté + mot de passe oublié #}
               <div
                 class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
               >
@@ -269,7 +469,7 @@
                 >
                   <input
                     type="checkbox"
-                    id="rememberMe"
+                    name="remember"
                     class="w-4 h-4 rounded border-2 border-primary text-primary cursor-pointer"
                   />
                   <span class="text-sm text-gray-700">Rester connecté(e)</span>
@@ -282,15 +482,13 @@
                 </a>
               </div>
 
-              {# Bouton connexion #}
               <button
+                type="submit"
                 class="w-full bg-primary hover:bg-primary-light text-white font-semibold text-sm py-2.5 rounded-full transition-colors"
-                type="button"
               >
                 Se connecter
               </button>
 
-              {# Inscription #}
               <div class="border-t border-gray-100 pt-3">
                 <p class="text-sm text-gray-500">
                   Pas encore de compte ?
@@ -302,10 +500,9 @@
                   </a>
                 </p>
               </div>
-            </div>
+            </form>
           </div>
 
-          {# Accès institutions #}
           <div class="border-t border-gray-200 mt-4 pt-4">
             <h3 class="text-sm font-bold text-gray-900 mb-1">
               Accès institutions
@@ -314,21 +511,22 @@
             <a
               href="/acces-distant"
               class="text-sm text-primary hover:underline"
-              >Authentifiez-vous</a
             >
+              Authentifiez-vous
+            </a>
           </div>
         </div>
+        {% endif %}
       </div>
 
       {# Bouton menu contextuel (icône grille) #}
       <div class="relative" id="menuWrapper">
         <button
-          onclick="toggleDropdown('menuDropdown', 'loginDropdown')"
+          onclick="toggleDropdown('menuDropdown')"
           class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary hover:bg-primary-light text-white transition-colors shadow-sm"
           aria-label="Ouvrir le menu du site"
           aria-haspopup="true"
         >
-          {# Icône grille 3x3 #}
           <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
             <path
               d="M0 72C0 49.9 17.9 32 40 32h48c22.1 0 40 17.9 40 40v48c0 22.1-17.9 40-40 40H40C17.9 160 0 142.1 0 120V72zM0 232c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40v48c0 22.1-17.9 40-40 40H40c-22.1 0-40-17.9-40-40v-48zM128 392v48c0 22.1-17.9 40-40 40H40c-22.1 0-40-17.9-40-40v-48c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40zM160 72c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40v48c0 22.1-17.9 40-40 40h-48c-22.1 0-40-17.9-40-40V72zM288 232v48c0 22.1-17.9 40-40 40h-48c-22.1 0-40-17.9-40-40v-48c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40zM160 392c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40v48c0 22.1-17.9 40-40 40h-48c-22.1 0-40-17.9-40-40v-48zM448 72v48c0 22.1-17.9 40-40 40h-48c-22.1 0-40-17.9-40-40V72c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40zM320 232c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40v48c0 22.1-17.9 40-40 40h-48c-22.1 0-40-17.9-40-40v-48zM448 392v48c0 22.1-17.9 40-40 40h-48c-22.1 0-40-17.9-40-40v-48c0-22.1 17.9-40 40-40h48c22.1 0 40 17.9 40 40z"
@@ -336,14 +534,12 @@
           </svg>
         </button>
 
-        {# Dropdown menu contextuel - version responsive #}
         <nav
           id="menuDropdown"
           class="hidden absolute right-0 top-12 w-72 max-w-[calc(100vw-2rem)] sm:w-80 md:w-72 bg-white rounded-2xl shadow-2xl border border-gray-100 p-4 sm:p-5 z-50"
           role="navigation"
           aria-label="Menu du site"
         >
-          {# Sélecteur de langue #}
           <div
             class="flex items-center gap-3 border-b border-gray-100 pb-4 mb-4"
           >
@@ -365,34 +561,29 @@
                 href="?lang=fr"
                 class="flex-1 text-center text-xs font-semibold py-1.5 rounded-full bg-primary text-white transition-colors"
                 lang="fr"
+                >Français</a
               >
-                Français
-              </a>
               <a
                 href="?lang=en"
                 class="flex-1 text-center text-xs font-semibold py-1.5 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
                 lang="en"
+                >English</a
               >
-                English
-              </a>
               <a
                 href="?lang=es"
                 class="flex-1 text-center text-xs font-semibold py-1.5 rounded-full border border-gray-200 text-gray-600 hover:bg-gray-50 transition-colors"
                 lang="es"
+                >Español</a
               >
-                Español
-              </a>
             </div>
           </div>
 
-          {# Liens du site #}
           <ul class="space-y-1">
             <li>
               <a
                 href="/a-propos"
                 class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors group"
-              >
-                <svg
+                ><svg
                   class="w-4 h-4 text-gray-400 group-hover:text-primary transition-colors"
                   fill="none"
                   stroke="currentColor"
@@ -403,17 +594,15 @@
                     stroke-linejoin="round"
                     stroke-width="1.5"
                     d="M13 16h-1v-4h-1m1-4h.01M12 2a10 10 0 100 20A10 10 0 0012 2z"
-                  />
-                </svg>
-                À propos de la bibliothèque
-              </a>
+                  /></svg
+                >À propos de la bibliothèque</a
+              >
             </li>
             <li>
               <a
                 href="/contact"
                 class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors group"
-              >
-                <svg
+                ><svg
                   class="w-4 h-4 text-gray-400 group-hover:text-primary transition-colors"
                   fill="none"
                   stroke="currentColor"
@@ -424,17 +613,15 @@
                     stroke-linejoin="round"
                     stroke-width="1.5"
                     d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-                Contact
-              </a>
+                  /></svg
+                >Contact</a
+              >
             </li>
             <li>
               <a
                 href="/aide"
                 class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors group"
-              >
-                <svg
+                ><svg
                   class="w-4 h-4 text-gray-400 group-hover:text-primary transition-colors"
                   fill="none"
                   stroke="currentColor"
@@ -445,10 +632,9 @@
                     stroke-linejoin="round"
                     stroke-width="1.5"
                     d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M12 21a9 9 0 100-18 9 9 0 000 18z"
-                  />
-                </svg>
-                Aide
-              </a>
+                  /></svg
+                >Aide</a
+              >
             </li>
           </ul>
         </nav>
@@ -458,18 +644,25 @@
 </header>
 
 <script>
-  // ── Toggle générique : ouvre A, ferme B ──────────────────────────
-  function toggleDropdown(openId, closeId) {
+  // Toggle unique pour un dropdown
+  function toggleDropdown(openId) {
     const toOpen = document.getElementById(openId);
-    const toClose = document.getElementById(closeId);
-    if (toClose) toClose.classList.add("hidden");
-    if (toOpen) toOpen.classList.toggle("hidden");
+    if (toOpen) {
+      toOpen.classList.toggle("hidden");
+    }
+    // Fermer l'autre dropdown s'il existe
+    const otherIds = ["accountDropdown", "loginDropdown", "menuDropdown"];
+    otherIds.forEach((id) => {
+      if (id !== openId) {
+        const other = document.getElementById(id);
+        if (other) other.classList.add("hidden");
+      }
+    });
   }
 
-  // ── Barre de recherche desktop ────────────────────────────────────
+  // Barre de recherche desktop
   function toggleDesktopSearch() {
     const bar = document.getElementById("desktopSearchBar");
-    // On évite de cacher la barre sur les écrans larges (>=768px)
     if (window.innerWidth >= 768) return;
     bar.classList.toggle("hidden");
     bar.classList.toggle("flex");
@@ -478,12 +671,12 @@
     }
   }
 
-  // ── Barre de recherche mobile ─────────────────────────────────────
+  // Barre de recherche mobile
   function toggleMobileSearch() {
     document.getElementById("mobileSearchBar").classList.toggle("hidden");
   }
 
-  // ── Activation du bouton submit selon saisie ──────────────────────
+  // Activation du bouton submit selon saisie
   document.addEventListener("DOMContentLoaded", function () {
     const input = document.getElementById("desktopSearchInput");
     const submit = document.getElementById("desktopSearchSubmit");
@@ -497,24 +690,26 @@
     }
   });
 
-  // ── Fermeture en cliquant en dehors ───────────────────────────────
+  // Fermeture en cliquant en dehors
   document.addEventListener("click", function (e) {
-    ["loginWrapper", "menuWrapper"].forEach(function (wrapperId) {
+    ["accountWrapper", "menuWrapper"].forEach(function (wrapperId) {
       const wrapper = document.getElementById(wrapperId);
       if (wrapper && !wrapper.contains(e.target)) {
-        const dropdown = wrapper.querySelector('[id$="Dropdown"]');
-        if (dropdown) dropdown.classList.add("hidden");
+        const dropdowns = wrapper.querySelectorAll('[id$="Dropdown"]');
+        dropdowns.forEach((dropdown) => dropdown.classList.add("hidden"));
       }
     });
   });
 
-  // ── Fermeture avec Échap ──────────────────────────────────────────
+  // Fermeture avec Échap
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
-      ["loginDropdown", "menuDropdown"].forEach(function (id) {
-        const el = document.getElementById(id);
-        if (el) el.classList.add("hidden");
-      });
+      ["accountDropdown", "loginDropdown", "menuDropdown"].forEach(
+        function (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("hidden");
+        },
+      );
     }
   });
 </script>

@@ -2,76 +2,93 @@
 Point d'entrée de l'application FastAPI
 """
 
-from pathlib import Path
+from contextlib import asynccontextmanager
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.staticfiles import StaticFiles
+from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
-# Import des routes
+from app.core.config import settings
+from app.infrastructure.init_db import init_db
 from app.presentation.web.routes import router as web_router
 
 
-# Initialisation FastAPI
+# ==============================================================================
+# LIFESPAN — exécuté au démarrage et à l'arrêt
+# ==============================================================================
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Initialise la base de données au démarrage de l'application.
+    Remplace l'ancien @app.on_event("startup") déprécié.
+    """
+    init_db()
+    yield
+    # Nettoyage éventuel à l'arrêt (fermeture de connexions, etc.)
+
+
+# ==============================================================================
+# APPLICATION
+# ==============================================================================
+
 app = FastAPI(
-    title="Bibliothèque Numérique",
-    description="Plateforme documentaire premium",
-    version="1.0.0"
+    title=settings.app.name,
+    description=settings.app.description,
+    version=settings.app.version,
+    debug=settings.app.debug,
+    lifespan=lifespan,
 )
 
-# Base du projet
-BASE_DIR = Path(__file__).resolve().parent
-
-# Dossier static
-STATIC_DIR = BASE_DIR / "app" / "presentation" / "web" / "static"
-
-# Monter les fichiers statiques
+# Fichiers statiques
 app.mount(
-    "/static",
-    StaticFiles(directory=STATIC_DIR),
-    name="static"
+    settings.paths.static_url,
+    StaticFiles(directory=str(settings.paths.static_dir)),
+    name="static",
 )
 
-# Inclure les routes web
+# Routes
 app.include_router(web_router)
 
 
-# Route de santé
-@app.get("/health")
+# ==============================================================================
+# ROUTES SYSTÈME
+# ==============================================================================
+
+@app.get(settings.paths.health_check_url)
 async def health_check():
-    """Vérification de l'état de l'application"""
-    return {"status": "ok"}
+    return {
+        "status": "ok",
+        "app":    settings.app.name,
+        "version": settings.app.version,
+    }
 
 
-# --- Gestionnaire personnalisé pour les erreurs 404 ---
 @app.exception_handler(StarletteHTTPException)
 async def http_exception_handler(request: Request, exc: StarletteHTTPException):
-    """Renvoie une page 404 animée pour toutes les URLs non trouvées."""
     if exc.status_code == 404:
-        # Chemin vers le fichier 404.html (dans le dossier static)
-        error_404_path = STATIC_DIR / "404.html"
+        error_404_path = settings.paths.static_dir / "404.html"
         if error_404_path.exists():
             with open(error_404_path, "r", encoding="utf-8") as f:
-                html_content = f.read()
-            return HTMLResponse(content=html_content, status_code=404)
-        else:
-            # Fallback simple si le fichier n'existe pas
-            return HTMLResponse(
-                content="<h1>404 - Page non trouvée</h1><p>Désolé, la ressource demandée n'existe pas.</p>",
-                status_code=404
-            )
-    # Pour les autres codes HTTP, comportement par défaut
+                return HTMLResponse(content=f.read(), status_code=404)
+        return HTMLResponse(
+            content=f"<h1>{settings.errors.not_found_title}</h1>"
+                    f"<p>{settings.errors.not_found_message}</p>",
+            status_code=404,
+        )
     return await request.app.default_exception_handler(request, exc)
 
 
-# Lancement local direct
+# ==============================================================================
+# LANCEMENT LOCAL
+# ==============================================================================
+
 if __name__ == "__main__":
     import uvicorn
-
     uvicorn.run(
         "main:app",
-        host="0.0.0.0",
-        port=8000,
-        reload=True
+        host=settings.server.host,
+        port=settings.server.port,
+        reload=settings.server.reload,
     )

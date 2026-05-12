@@ -1,0 +1,372 @@
+[
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Depends",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "status",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Query",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "HTMLResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "RedirectResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "HTMLResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "HTMLResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "HTMLResponse",
+        "importPath": "fastapi.responses",
+        "description": "fastapi.responses",
+        "isExtraImport": true,
+        "detail": "fastapi.responses",
+        "documentation": {}
+    },
+    {
+        "label": "Session",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "importPath": "app.infrastructure.database",
+        "description": "app.infrastructure.database",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.database",
+        "documentation": {}
+    },
+    {
+        "label": "get_current_active_user",
+        "importPath": "app.security.depends",
+        "description": "app.security.depends",
+        "isExtraImport": true,
+        "detail": "app.security.depends",
+        "documentation": {}
+    },
+    {
+        "label": "verify_password",
+        "importPath": "app.security.security_password",
+        "description": "app.security.security_password",
+        "isExtraImport": true,
+        "detail": "app.security.security_password",
+        "documentation": {}
+    },
+    {
+        "label": "get_password_hash",
+        "importPath": "app.security.security_password",
+        "description": "app.security.security_password",
+        "isExtraImport": true,
+        "detail": "app.security.security_password",
+        "documentation": {}
+    },
+    {
+        "label": "create_access_token",
+        "importPath": "app.security.security_password",
+        "description": "app.security.security_password",
+        "isExtraImport": true,
+        "detail": "app.security.security_password",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
+        "isExtraImport": true,
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "TokenBlacklist",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
+        "isExtraImport": true,
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "timedelta",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "uuid",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "uuid",
+        "description": "uuid",
+        "detail": "uuid",
+        "documentation": {}
+    },
+    {
+        "label": "Jinja2Templates",
+        "importPath": "fastapi.templating",
+        "description": "fastapi.templating",
+        "isExtraImport": true,
+        "detail": "fastapi.templating",
+        "documentation": {}
+    },
+    {
+        "label": "Jinja2Templates",
+        "importPath": "fastapi.templating",
+        "description": "fastapi.templating",
+        "isExtraImport": true,
+        "detail": "fastapi.templating",
+        "documentation": {}
+    },
+    {
+        "label": "Jinja2Templates",
+        "importPath": "fastapi.templating",
+        "description": "fastapi.templating",
+        "isExtraImport": true,
+        "detail": "fastapi.templating",
+        "documentation": {}
+    },
+    {
+        "label": "Jinja2Templates",
+        "importPath": "fastapi.templating",
+        "description": "fastapi.templating",
+        "isExtraImport": true,
+        "detail": "fastapi.templating",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "LoginForm",
+        "kind": 6,
+        "importPath": "route_auth",
+        "description": "route_auth",
+        "peekOfCode": "class LoginForm(BaseModel):\n    email_or_username: str\n    password: str\nclass RegisterForm(BaseModel):\n    email: str\n    username: str\n    password: str\n    full_name: str = \"\"\n# Page de connexion (GET)\n@router.get(\"/login\", response_class=HTMLResponse)",
+        "detail": "route_auth",
+        "documentation": {}
+    },
+    {
+        "label": "RegisterForm",
+        "kind": 6,
+        "importPath": "route_auth",
+        "description": "route_auth",
+        "peekOfCode": "class RegisterForm(BaseModel):\n    email: str\n    username: str\n    password: str\n    full_name: str = \"\"\n# Page de connexion (GET)\n@router.get(\"/login\", response_class=HTMLResponse)\nasync def login_page(request: Request):\n    return templates.TemplateResponse(\"login.html\", {\"request\": request})\n# Traitement du formulaire de connexion (POST)",
+        "detail": "route_auth",
+        "documentation": {}
+    },
+    {
+        "label": "CURRENT_DIR",
+        "kind": 5,
+        "importPath": "route_auth",
+        "description": "route_auth",
+        "peekOfCode": "CURRENT_DIR = Path(__file__).resolve().parent\n# app/presentation/templates\nTEMPLATES_DIR = CURRENT_DIR.parent / \"templates\"\n# =========================================================\n# ROUTER\n# =========================================================\nrouter = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)",
+        "detail": "route_auth",
+        "documentation": {}
+    },
+    {
+        "label": "TEMPLATES_DIR",
+        "kind": 5,
+        "importPath": "route_auth",
+        "description": "route_auth",
+        "peekOfCode": "TEMPLATES_DIR = CURRENT_DIR.parent / \"templates\"\n# =========================================================\n# ROUTER\n# =========================================================\nrouter = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)\n# =========================================================\n# JINJA TEMPLATES",
+        "detail": "route_auth",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "kind": 5,
+        "importPath": "route_auth",
+        "description": "route_auth",
+        "peekOfCode": "router = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)\n# =========================================================\n# JINJA TEMPLATES\n# =========================================================\ntemplates = Jinja2Templates(\n    directory=str(TEMPLATES_DIR)\n)",
+        "detail": "route_auth",
+        "documentation": {}
+    },
+    {
+        "label": "templates",
+        "kind": 5,
+        "importPath": "route_auth",
+        "description": "route_auth",
+        "peekOfCode": "templates = Jinja2Templates(\n    directory=str(TEMPLATES_DIR)\n)\nclass LoginForm(BaseModel):\n    email_or_username: str\n    password: str\nclass RegisterForm(BaseModel):\n    email: str\n    username: str\n    password: str",
+        "detail": "route_auth",
+        "documentation": {}
+    },
+    {
+        "label": "get_global_context",
+        "kind": 2,
+        "importPath": "routes",
+        "description": "routes",
+        "peekOfCode": "def get_global_context(request: Request) -> dict:\n    \"\"\"\n    Contexte de base injecté dans tous les templates.\n    Contient le branding, les listes de filtres et les textes communs.\n    \"\"\"\n    return {\n        \"request\":         request,\n        # Branding\n        \"app_name\":        settings.branding.brand_name,\n        \"app_tagline\":     settings.branding.brand_tagline,",
+        "detail": "routes",
+        "documentation": {}
+    },
+    {
+        "label": "templates",
+        "kind": 5,
+        "importPath": "routes",
+        "description": "routes",
+        "peekOfCode": "templates = Jinja2Templates(\n    directory=str(settings.paths.templates_dir)\n)\ndef get_global_context(request: Request) -> dict:\n    \"\"\"\n    Contexte de base injecté dans tous les templates.\n    Contient le branding, les listes de filtres et les textes communs.\n    \"\"\"\n    return {\n        \"request\":         request,",
+        "detail": "routes",
+        "documentation": {}
+    },
+    {
+        "label": "router",
+        "kind": 5,
+        "importPath": "routes",
+        "description": "routes",
+        "peekOfCode": "router = APIRouter(prefix=\"\", tags=[\"web\"])\n# ==============================================================================\n# ROUTES\n# ==============================================================================\n@router.get(\"/\", response_class=HTMLResponse)\nasync def homepage(request: Request):\n    \"\"\"Page d'accueil — affiche les documents récents, tendances, collections et auteurs.\"\"\"\n    context = get_global_context(request)\n    context.update({\n        \"recent_documents\":     settings.sample_documents.recent_documents,",
+        "detail": "routes",
+        "documentation": {}
+    }
+]

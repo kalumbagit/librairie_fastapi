@@ -17,6 +17,14 @@
         "documentation": {}
     },
     {
+        "label": "annotations",
+        "importPath": "__future__",
+        "description": "__future__",
+        "isExtraImport": true,
+        "detail": "__future__",
+        "documentation": {}
+    },
+    {
         "label": "os",
         "kind": 6,
         "isExtraImport": true,
@@ -44,7 +52,95 @@
         "documentation": {}
     },
     {
-        "label": "BaseSettings",
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Path",
+        "importPath": "pathlib",
+        "description": "pathlib",
+        "isExtraImport": true,
+        "detail": "pathlib",
+        "documentation": {}
+    },
+    {
+        "label": "Any",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Optional",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "Tuple",
+        "importPath": "typing",
+        "description": "typing",
+        "isExtraImport": true,
+        "detail": "typing",
+        "documentation": {}
+    },
+    {
+        "label": "BaseModel",
+        "importPath": "pydantic",
+        "description": "pydantic",
+        "isExtraImport": true,
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "Field",
         "importPath": "pydantic",
         "description": "pydantic",
         "isExtraImport": true,
@@ -60,35 +156,51 @@
         "documentation": {}
     },
     {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
+        "label": "EmailStr",
+        "importPath": "pydantic",
+        "description": "pydantic",
         "isExtraImport": true,
-        "detail": "pathlib",
+        "detail": "pydantic",
         "documentation": {}
     },
     {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
+        "label": "Field",
+        "importPath": "pydantic",
+        "description": "pydantic",
         "isExtraImport": true,
-        "detail": "pathlib",
+        "detail": "pydantic",
         "documentation": {}
     },
     {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
+        "label": "field_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
         "isExtraImport": true,
-        "detail": "pathlib",
+        "detail": "pydantic",
         "documentation": {}
     },
     {
-        "label": "Path",
-        "importPath": "pathlib",
-        "description": "pathlib",
+        "label": "model_validator",
+        "importPath": "pydantic",
+        "description": "pydantic",
         "isExtraImport": true,
-        "detail": "pathlib",
+        "detail": "pydantic",
+        "documentation": {}
+    },
+    {
+        "label": "BaseSettings",
+        "importPath": "pydantic_settings",
+        "description": "pydantic_settings",
+        "isExtraImport": true,
+        "detail": "pydantic_settings",
+        "documentation": {}
+    },
+    {
+        "label": "SettingsConfigDict",
+        "importPath": "pydantic_settings",
+        "description": "pydantic_settings",
+        "isExtraImport": true,
+        "detail": "pydantic_settings",
         "documentation": {}
     },
     {
@@ -100,7 +212,39 @@
         "documentation": {}
     },
     {
+        "label": "event",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "Boolean",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
         "label": "Column",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "DateTime",
+        "importPath": "sqlalchemy",
+        "description": "sqlalchemy",
+        "isExtraImport": true,
+        "detail": "sqlalchemy",
+        "documentation": {}
+    },
+    {
+        "label": "ForeignKey",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
         "isExtraImport": true,
@@ -124,46 +268,6 @@
         "documentation": {}
     },
     {
-        "label": "Text",
-        "importPath": "sqlalchemy",
-        "description": "sqlalchemy",
-        "isExtraImport": true,
-        "detail": "sqlalchemy",
-        "documentation": {}
-    },
-    {
-        "label": "Float",
-        "importPath": "sqlalchemy",
-        "description": "sqlalchemy",
-        "isExtraImport": true,
-        "detail": "sqlalchemy",
-        "documentation": {}
-    },
-    {
-        "label": "Boolean",
-        "importPath": "sqlalchemy",
-        "description": "sqlalchemy",
-        "isExtraImport": true,
-        "detail": "sqlalchemy",
-        "documentation": {}
-    },
-    {
-        "label": "Date",
-        "importPath": "sqlalchemy",
-        "description": "sqlalchemy",
-        "isExtraImport": true,
-        "detail": "sqlalchemy",
-        "documentation": {}
-    },
-    {
-        "label": "ForeignKey",
-        "importPath": "sqlalchemy",
-        "description": "sqlalchemy",
-        "isExtraImport": true,
-        "detail": "sqlalchemy",
-        "documentation": {}
-    },
-    {
         "label": "Table",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
@@ -172,7 +276,7 @@
         "documentation": {}
     },
     {
-        "label": "DateTime",
+        "label": "Text",
         "importPath": "sqlalchemy",
         "description": "sqlalchemy",
         "isExtraImport": true,
@@ -181,14 +285,22 @@
     },
     {
         "label": "declarative_base",
-        "importPath": "sqlalchemy.ext.declarative",
-        "description": "sqlalchemy.ext.declarative",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
         "isExtraImport": true,
-        "detail": "sqlalchemy.ext.declarative",
+        "detail": "sqlalchemy.orm",
         "documentation": {}
     },
     {
         "label": "sessionmaker",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "Session",
         "importPath": "sqlalchemy.orm",
         "description": "sqlalchemy.orm",
         "isExtraImport": true,
@@ -220,23 +332,135 @@
         "documentation": {}
     },
     {
-        "label": "load_dotenv",
-        "importPath": "dotenv",
-        "description": "dotenv",
+        "label": "Session",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
         "isExtraImport": true,
-        "detail": "dotenv",
+        "detail": "sqlalchemy.orm",
         "documentation": {}
     },
     {
-        "label": "load_dotenv",
-        "importPath": "dotenv",
-        "description": "dotenv",
+        "label": "joinedload",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
         "isExtraImport": true,
-        "detail": "dotenv",
+        "detail": "sqlalchemy.orm",
         "documentation": {}
     },
     {
-        "label": "Request",
+        "label": "Session",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "Session",
+        "importPath": "sqlalchemy.orm",
+        "description": "sqlalchemy.orm",
+        "isExtraImport": true,
+        "detail": "sqlalchemy.orm",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "settings",
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "isExtraImport": true,
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "app.infrastructure.database",
+        "description": "app.infrastructure.database",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.database",
+        "documentation": {}
+    },
+    {
+        "label": "SessionLocal",
+        "importPath": "app.infrastructure.database",
+        "description": "app.infrastructure.database",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.database",
+        "documentation": {}
+    },
+    {
+        "label": "engine",
+        "importPath": "app.infrastructure.database",
+        "description": "app.infrastructure.database",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.database",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "importPath": "app.infrastructure.database",
+        "description": "app.infrastructure.database",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.database",
+        "documentation": {}
+    },
+    {
+        "label": "Base",
+        "importPath": "app.infrastructure.database",
+        "description": "app.infrastructure.database",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.database",
+        "documentation": {}
+    },
+    {
+        "label": "get_db",
+        "importPath": "app.infrastructure.database",
+        "description": "app.infrastructure.database",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.database",
+        "documentation": {}
+    },
+    {
+        "label": "APIRouter",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -253,6 +477,22 @@
     },
     {
         "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Response",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -268,7 +508,7 @@
         "documentation": {}
     },
     {
-        "label": "APIRouter",
+        "label": "Depends",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -276,7 +516,7 @@
         "documentation": {}
     },
     {
-        "label": "APIRouter",
+        "label": "HTTPException",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -292,23 +532,7 @@
         "documentation": {}
     },
     {
-        "label": "APIRouter",
-        "importPath": "fastapi",
-        "description": "fastapi",
-        "isExtraImport": true,
-        "detail": "fastapi",
-        "documentation": {}
-    },
-    {
-        "label": "Query",
-        "importPath": "fastapi",
-        "description": "fastapi",
-        "isExtraImport": true,
-        "detail": "fastapi",
-        "documentation": {}
-    },
-    {
-        "label": "Depends",
+        "label": "status",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -317,6 +541,14 @@
     },
     {
         "label": "HTTPException",
+        "importPath": "fastapi",
+        "description": "fastapi",
+        "isExtraImport": true,
+        "detail": "fastapi",
+        "documentation": {}
+    },
+    {
+        "label": "Request",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -333,14 +565,6 @@
     },
     {
         "label": "FastAPI",
-        "importPath": "fastapi",
-        "description": "fastapi",
-        "isExtraImport": true,
-        "detail": "fastapi",
-        "documentation": {}
-    },
-    {
-        "label": "HTTPException",
         "importPath": "fastapi",
         "description": "fastapi",
         "isExtraImport": true,
@@ -380,47 +604,79 @@
         "documentation": {}
     },
     {
-        "label": "HTMLResponse",
-        "importPath": "fastapi.responses",
-        "description": "fastapi.responses",
+        "label": "Jinja2Templates",
+        "importPath": "fastapi.templating",
+        "description": "fastapi.templating",
         "isExtraImport": true,
-        "detail": "fastapi.responses",
+        "detail": "fastapi.templating",
         "documentation": {}
     },
     {
-        "label": "HTMLResponse",
-        "importPath": "fastapi.responses",
-        "description": "fastapi.responses",
+        "label": "UserLoginRequest",
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
         "isExtraImport": true,
-        "detail": "fastapi.responses",
+        "detail": "app.schemas.auth",
         "documentation": {}
     },
     {
-        "label": "get_db",
-        "importPath": "app.infrastructure.database",
-        "description": "app.infrastructure.database",
+        "label": "UserRegisterRequest",
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
         "isExtraImport": true,
-        "detail": "app.infrastructure.database",
+        "detail": "app.schemas.auth",
         "documentation": {}
     },
     {
-        "label": "Base",
-        "importPath": "app.infrastructure.database",
-        "description": "app.infrastructure.database",
+        "label": "UserLoginRequest",
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
         "isExtraImport": true,
-        "detail": "app.infrastructure.database",
+        "detail": "app.schemas.auth",
         "documentation": {}
     },
     {
-        "label": "get_db",
-        "importPath": "app.infrastructure.database",
-        "description": "app.infrastructure.database",
+        "label": "UserProfileResponse",
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
         "isExtraImport": true,
-        "detail": "app.infrastructure.database",
+        "detail": "app.schemas.auth",
         "documentation": {}
     },
     {
-        "label": "get_current_active_user",
+        "label": "UserRegisterRequest",
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "isExtraImport": true,
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "UserRegisterResponse",
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "isExtraImport": true,
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "AuthService",
+        "importPath": "app.services.auth_service",
+        "description": "app.services.auth_service",
+        "isExtraImport": true,
+        "detail": "app.services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "AuthService",
+        "importPath": "app.services.auth_service",
+        "description": "app.services.auth_service",
+        "isExtraImport": true,
+        "detail": "app.services.auth_service",
+        "documentation": {}
+    },
+    {
+        "label": "get_current_user_optional",
         "importPath": "app.security.depends",
         "description": "app.security.depends",
         "isExtraImport": true,
@@ -428,67 +684,27 @@
         "documentation": {}
     },
     {
-        "label": "verify_password",
-        "importPath": "app.security.security_password",
-        "description": "app.security.security_password",
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
         "isExtraImport": true,
-        "detail": "app.security.security_password",
+        "detail": "datetime",
         "documentation": {}
     },
     {
-        "label": "get_password_hash",
-        "importPath": "app.security.security_password",
-        "description": "app.security.security_password",
+        "label": "timezone",
+        "importPath": "datetime",
+        "description": "datetime",
         "isExtraImport": true,
-        "detail": "app.security.security_password",
+        "detail": "datetime",
         "documentation": {}
     },
     {
-        "label": "create_access_token",
-        "importPath": "app.security.security_password",
-        "description": "app.security.security_password",
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
         "isExtraImport": true,
-        "detail": "app.security.security_password",
-        "documentation": {}
-    },
-    {
-        "label": "decode_access_token",
-        "importPath": "app.security.security_password",
-        "description": "app.security.security_password",
-        "isExtraImport": true,
-        "detail": "app.security.security_password",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "isExtraImport": true,
-        "detail": "app.repositories.models",
-        "documentation": {}
-    },
-    {
-        "label": "TokenBlacklist",
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "isExtraImport": true,
-        "detail": "app.repositories.models",
-        "documentation": {}
-    },
-    {
-        "label": "User",
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "isExtraImport": true,
-        "detail": "app.repositories.models",
-        "documentation": {}
-    },
-    {
-        "label": "TokenBlacklist",
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "isExtraImport": true,
-        "detail": "app.repositories.models",
+        "detail": "datetime",
         "documentation": {}
     },
     {
@@ -500,7 +716,7 @@
         "documentation": {}
     },
     {
-        "label": "datetime",
+        "label": "timezone",
         "importPath": "datetime",
         "description": "datetime",
         "isExtraImport": true,
@@ -509,6 +725,14 @@
     },
     {
         "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "timezone",
         "importPath": "datetime",
         "description": "datetime",
         "isExtraImport": true,
@@ -548,11 +772,95 @@
         "documentation": {}
     },
     {
-        "label": "settings",
-        "importPath": "app.core.config",
-        "description": "app.core.config",
+        "label": "UserSession",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
         "isExtraImport": true,
-        "detail": "app.core.config",
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "Role",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
+        "isExtraImport": true,
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "TokenBlacklist",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
+        "isExtraImport": true,
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
+        "isExtraImport": true,
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
+        "isExtraImport": true,
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "User",
+        "importPath": "app.repositories.models",
+        "description": "app.repositories.models",
+        "isExtraImport": true,
+        "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "re",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "re",
+        "description": "re",
+        "detail": "re",
+        "documentation": {}
+    },
+    {
+        "label": "bcrypt",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "bcrypt",
+        "description": "bcrypt",
+        "detail": "bcrypt",
+        "documentation": {}
+    },
+    {
+        "label": "hashlib",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "hashlib",
+        "description": "hashlib",
+        "detail": "hashlib",
+        "documentation": {}
+    },
+    {
+        "label": "base64",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "base64",
+        "description": "base64",
+        "detail": "base64",
+        "documentation": {}
+    },
+    {
+        "label": "jwt",
+        "importPath": "jose",
+        "description": "jose",
+        "isExtraImport": true,
+        "detail": "jose",
         "documentation": {}
     },
     {
@@ -565,75 +873,43 @@
         "documentation": {}
     },
     {
-        "label": "Jinja2Templates",
-        "importPath": "fastapi.templating",
-        "description": "fastapi.templating",
+        "label": "UserRepository",
+        "importPath": "app.repositories.user_repository",
+        "description": "app.repositories.user_repository",
         "isExtraImport": true,
-        "detail": "fastapi.templating",
+        "detail": "app.repositories.user_repository",
         "documentation": {}
     },
     {
-        "label": "Jinja2Templates",
-        "importPath": "fastapi.templating",
-        "description": "fastapi.templating",
+        "label": "SessionRepository",
+        "importPath": "app.repositories.session_repository",
+        "description": "app.repositories.session_repository",
         "isExtraImport": true,
-        "detail": "fastapi.templating",
+        "detail": "app.repositories.session_repository",
         "documentation": {}
     },
     {
-        "label": "Jinja2Templates",
-        "importPath": "fastapi.templating",
-        "description": "fastapi.templating",
+        "label": "get_password_hash",
+        "importPath": "app.security.security_password",
+        "description": "app.security.security_password",
         "isExtraImport": true,
-        "detail": "fastapi.templating",
+        "detail": "app.security.security_password",
         "documentation": {}
     },
     {
-        "label": "OAuth2PasswordBearer",
-        "importPath": "fastapi.security",
-        "description": "fastapi.security",
+        "label": "verify_password",
+        "importPath": "app.security.security_password",
+        "description": "app.security.security_password",
         "isExtraImport": true,
-        "detail": "fastapi.security",
+        "detail": "app.security.security_password",
         "documentation": {}
     },
     {
-        "label": "JWTError",
-        "importPath": "jose",
-        "description": "jose",
+        "label": "asynccontextmanager",
+        "importPath": "contextlib",
+        "description": "contextlib",
         "isExtraImport": true,
-        "detail": "jose",
-        "documentation": {}
-    },
-    {
-        "label": "jwt",
-        "importPath": "jose",
-        "description": "jose",
-        "isExtraImport": true,
-        "detail": "jose",
-        "documentation": {}
-    },
-    {
-        "label": "Optional",
-        "importPath": "typing",
-        "description": "typing",
-        "isExtraImport": true,
-        "detail": "typing",
-        "documentation": {}
-    },
-    {
-        "label": "Optional",
-        "importPath": "typing",
-        "description": "typing",
-        "isExtraImport": true,
-        "detail": "typing",
-        "documentation": {}
-    },
-    {
-        "label": "CryptContext",
-        "importPath": "passlib.context",
-        "description": "passlib.context",
-        "isExtraImport": true,
-        "detail": "passlib.context",
+        "detail": "contextlib",
         "documentation": {}
     },
     {
@@ -650,6 +926,14 @@
         "description": "starlette.exceptions",
         "isExtraImport": true,
         "detail": "starlette.exceptions",
+        "documentation": {}
+    },
+    {
+        "label": "init_db",
+        "importPath": "app.infrastructure.init_db",
+        "description": "app.infrastructure.init_db",
+        "isExtraImport": true,
+        "detail": "app.infrastructure.init_db",
         "documentation": {}
     },
     {
@@ -742,11 +1026,146 @@
         "documentation": {}
     },
     {
+        "label": "ApplicationSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class ApplicationSettings(BaseModel):\n    \"\"\"Métadonnées et mode d'exécution de l'application.\"\"\"\n    name: str        = \"Bibliothèque Numérique\"\n    description: str = \"Plateforme documentaire premium\"\n    version: str     = \"1.0.0\"\n    debug: bool      = True\nclass ServerSettings(BaseModel):\n    \"\"\"Paramètres du serveur ASGI (Uvicorn / Hypercorn).\"\"\"\n    host: str   = \"0.0.0.0\"\n    port: int   = 8000",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "ServerSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class ServerSettings(BaseModel):\n    \"\"\"Paramètres du serveur ASGI (Uvicorn / Hypercorn).\"\"\"\n    host: str   = \"0.0.0.0\"\n    port: int   = 8000\n    reload: bool = True   # À mettre à False en production\nclass PathSettings(BaseModel):\n    \"\"\"\n    Chemins absolus des répertoires critiques.\n    Tous les chemins sont calculés relativement à ce fichier pour garantir\n    la portabilité quel que soit le répertoire de travail courant.",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "PathSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class PathSettings(BaseModel):\n    \"\"\"\n    Chemins absolus des répertoires critiques.\n    Tous les chemins sont calculés relativement à ce fichier pour garantir\n    la portabilité quel que soit le répertoire de travail courant.\n    \"\"\"\n    # Racine du projet  (3 niveaux au-dessus de ce fichier : config/ → src/ → /)\n    base_dir: Path = Field(default_factory=lambda: Path(__file__).parent.parent.parent)\n    # Couche présentation\n    templates_dir: Path = Field(",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "DatabaseSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class DatabaseSettings(BaseModel):\n    \"\"\"\n    Connexion à la base de données.\n    La valeur de `url` est surchargeable via la variable d'environnement\n    DATABASE_URL définie dans le fichier .env (lu une seule fois par Settings).\n    \"\"\"\n    url: str      = \"sqlite:///./bibliotheque.db\"\n    echo_sql: bool = False   # True pour afficher les requêtes SQL en développement\nclass SecuritySettings(BaseModel):\n    \"\"\"",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "SecuritySettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class SecuritySettings(BaseModel):\n    \"\"\"\n    Paramètres de sécurité JWT et OAuth2.\n    ⚠️  Ne jamais committer une vraie `secret_key` dans le dépôt.\n         Définissez SECRET_KEY dans le fichier .env ou les variables d'environnement\n         de votre plateforme de déploiement.\n    \"\"\"\n    secret_key: str                  = \"changez-moi-en-production-cle-aleatoire-256-bits\"\n    algorithm: str                   = \"HS256\"\n    access_token_expire_minutes: int = 30",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "ColorSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class ColorSettings(BaseModel):\n    \"\"\"\n    Palette de couleurs — valeurs des variables CSS du design system.\n    Conventions de nommage :\n        primary / primary_light  → couleur principale et variante claire\n        accent_*                 → couleurs d'accentuation\n        neutral_*                → niveaux de gris fonctionnels\n        hero_*                   → couleurs spécifiques à la section héro\n    \"\"\"\n    # -- Couleurs primaires -------------------------------------------------------",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "TypographySettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class TypographySettings(BaseModel):\n    \"\"\"Paramètres typographiques globaux.\"\"\"\n    font_family_sans: str = \"Inter, system-ui, sans-serif\"\nclass AnimationSettings(BaseModel):\n    \"\"\"\n    Durées, easings et comportements des animations/transitions CSS et JS.\n    Les valeurs sont injectées dans les templates Jinja2 pour générer\n    dynamiquement les propriétés CSS et les constantes JavaScript.\n    \"\"\"\n    # -- Animation « float » (éléments décoratifs flottants) ---------------------",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "AnimationSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class AnimationSettings(BaseModel):\n    \"\"\"\n    Durées, easings et comportements des animations/transitions CSS et JS.\n    Les valeurs sont injectées dans les templates Jinja2 pour générer\n    dynamiquement les propriétés CSS et les constantes JavaScript.\n    \"\"\"\n    # -- Animation « float » (éléments décoratifs flottants) ---------------------\n    float_duration:    str = \"6s\"\n    float_easing:      str = \"ease-in-out\"\n    float_translate_y: str = \"-20px\"",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "BrandingSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class BrandingSettings(BaseModel):\n    \"\"\"\n    Textes et libellés de l'interface utilisateur.\n    Centraliser ici tous les libellés évite la duplication dans les templates\n    et facilite les futures traductions (i18n).\n    \"\"\"\n    # -- Identité -----------------------------------------------------------------\n    brand_name:       str = \"Bibliothèque\"\n    brand_tagline:    str = \"Ressources Académiques\"\n    brand_logo_emoji: str = \"📚\"",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "ContentTypesSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class ContentTypesSettings(BaseModel):\n    \"\"\"\n    Types de documents disponibles dans le catalogue.\n    Chaque entrée alimente les filtres de recherche et les badges d'interface.\n    Structure : value (slug URL), label (affiché), emoji (icône fallback).\n    \"\"\"\n    types: list[dict[str, str]] = [\n        {\"value\": \"tous\",       \"label\": \"Tous les contenus\", \"emoji\": \"\"},\n        {\"value\": \"revues\",     \"label\": \"Revues\",            \"emoji\": \"📰\"},\n        {\"value\": \"ouvrages\",   \"label\": \"Ouvrages\",          \"emoji\": \"📕\"},",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "DisciplinesSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class DisciplinesSettings(BaseModel):\n    \"\"\"\n    Liste des disciplines académiques proposées.\n    Utilisée pour le filtrage et la navigation thématique.\n    \"\"\"\n    disciplines: list[str] = [\n        \"Ressources générales\",\n        \"Informatique\",\n        \"Médecine\",\n        \"Droit\",",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "SampleDocumentsSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class SampleDocumentsSettings(BaseModel):\n    \"\"\"\n    Jeu de données fictif utilisé en développement et en démo.\n    À remplacer par de vraies données en production (base de données ou CMS).\n    Les URLs d'images pointent vers Unsplash avec paramètres de redimensionnement.\n    \"\"\"\n    # -- Documents récents --------------------------------------------------------\n    recent_documents: list[dict[str, Any]] = [\n        {\n            \"id\": 1,",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "DocumentDetailSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class DocumentDetailSettings(BaseModel):\n    \"\"\"\n    Valeurs par défaut pour les pages de détail d'un document.\n    Utilisées quand un champ n'est pas renseigné en base de données.\n    Le pattern `{id}` est interpolé dynamiquement dans les routes.\n    \"\"\"\n    default_cover_image:  str        = \"/static/images/default_cover.jpg\"\n    default_pdf_pattern:  str        = \"/static/docs/sample_{id}.pdf\"\n    default_language:     str        = \"Français\"\n    default_rating:       float      = 0.0",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "ErrorMessagesSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class ErrorMessagesSettings(BaseModel):\n    \"\"\"\n    Messages d'erreur standardisés renvoyés par l'API et affichés dans l'UI.\n    Centraliser ces chaînes facilite la cohérence et une future localisation.\n    \"\"\"\n    auth_failed:       str = \"Identifiants invalides\"\n    user_inactive:     str = \"Utilisateur inactif\"\n    permission_denied: str = \"Permission insuffisante\"\n    not_found_title:   str = \"404 - Page non trouvée\"\n    not_found_message: str = \"Désolé, la ressource demandée n'existe pas.\"",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
+        "label": "EmailSettings",
+        "kind": 6,
+        "importPath": "app.core.config",
+        "description": "app.core.config",
+        "peekOfCode": "class EmailSettings(BaseModel):\n    \"\"\"\n    Paramètres SMTP — valeurs injectées depuis Settings (pas de lecture .env directe).\n    Ne pas ajouter de validation_alias ici : ce BaseModel ne lit pas le .env.\n    \"\"\"\n    provider:           str = \"GMAIL\"\n    gmail_user:         str = \"\"\n    gmail_app_password: str = \"\"\n# ==============================================================================\n# SECTION 8 — CONFIGURATION RACINE",
+        "detail": "app.core.config",
+        "documentation": {}
+    },
+    {
         "label": "Settings",
         "kind": 6,
         "importPath": "app.core.config",
         "description": "app.core.config",
-        "peekOfCode": "class Settings(BaseSettings):\n    # Application\n    APP_NAME = \"Bibliothèque Numérique\"\n    APP_VERSION = \"1.0.0\"\n    DEBUG = True\n    # Server\n    HOST = \"0.0.0.0\"\n    PORT = 8000\n    RELOAD = True\n    # Paths",
+        "peekOfCode": "class Settings(BaseSettings):\n    model_config = SettingsConfigDict(\n        env_file=\".env\",\n        env_file_encoding=\"utf-8\",\n        case_sensitive=True,\n        extra=\"ignore\",\n    )\n    # -- Variables d'environnement prioritaires -----------------------------------\n    database_url: str = Field(default=\"sqlite:///./bibliotheque.db\")\n    secret_key:   str = Field(default=\"changez-moi-en-production-cle-aleatoire-256-bits\")",
         "detail": "app.core.config",
         "documentation": {}
     },
@@ -764,25 +1183,25 @@
         "kind": 2,
         "importPath": "app.infrastructure.database",
         "description": "app.infrastructure.database",
-        "peekOfCode": "def get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()",
+        "peekOfCode": "def get_db():\n    \"\"\"\n    Générateur de session DB — à injecter via Depends(get_db).\n    Garantit la fermeture de la session même en cas d'exception.\n    Usage dans une route :\n        @router.get(\"/\")\n        def my_route(db: Session = Depends(get_db)):\n            ...\n    \"\"\"\n    db = SessionLocal()",
         "detail": "app.infrastructure.database",
         "documentation": {}
     },
     {
-        "label": "SQLALCHEMY_DATABASE_URL",
+        "label": "_url",
         "kind": 5,
         "importPath": "app.infrastructure.database",
         "description": "app.infrastructure.database",
-        "peekOfCode": "SQLALCHEMY_DATABASE_URL = os.getenv(\"DATABASE_URL\", \"sqlite:///./bibliotheque.db\")\n# SQLite a besoin de check_same_thread=False (pour développement)\nconnect_args = {\"check_same_thread\": False} if \"sqlite\" in SQLALCHEMY_DATABASE_URL else {}\nengine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args=connect_args)\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nBase = declarative_base()\n# Dépendance pour obtenir une session DB dans les routes\ndef get_db():\n    db = SessionLocal()\n    try:",
+        "peekOfCode": "_url = settings.database.url\n# SQLite nécessite check_same_thread=False en développement\n# PostgreSQL/MySQL : aucun argument supplémentaire nécessaire\n_connect_args = {\"check_same_thread\": False} if \"sqlite\" in _url else {}\nengine = create_engine(\n    _url,\n    connect_args=_connect_args,\n    echo=settings.database.echo_sql,   # True → affiche les requêtes SQL dans les logs\n)\n# Active les foreign keys sur SQLite (désactivées par défaut)",
         "detail": "app.infrastructure.database",
         "documentation": {}
     },
     {
-        "label": "connect_args",
+        "label": "_connect_args",
         "kind": 5,
         "importPath": "app.infrastructure.database",
         "description": "app.infrastructure.database",
-        "peekOfCode": "connect_args = {\"check_same_thread\": False} if \"sqlite\" in SQLALCHEMY_DATABASE_URL else {}\nengine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args=connect_args)\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nBase = declarative_base()\n# Dépendance pour obtenir une session DB dans les routes\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:",
+        "peekOfCode": "_connect_args = {\"check_same_thread\": False} if \"sqlite\" in _url else {}\nengine = create_engine(\n    _url,\n    connect_args=_connect_args,\n    echo=settings.database.echo_sql,   # True → affiche les requêtes SQL dans les logs\n)\n# Active les foreign keys sur SQLite (désactivées par défaut)\nif \"sqlite\" in _url:\n    @event.listens_for(engine, \"connect\")\n    def _set_sqlite_pragma(dbapi_connection, _connection_record):",
         "detail": "app.infrastructure.database",
         "documentation": {}
     },
@@ -791,7 +1210,7 @@
         "kind": 5,
         "importPath": "app.infrastructure.database",
         "description": "app.infrastructure.database",
-        "peekOfCode": "engine = create_engine(SQLALCHEMY_DATABASE_URL, connect_args=connect_args)\nSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nBase = declarative_base()\n# Dépendance pour obtenir une session DB dans les routes\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()",
+        "peekOfCode": "engine = create_engine(\n    _url,\n    connect_args=_connect_args,\n    echo=settings.database.echo_sql,   # True → affiche les requêtes SQL dans les logs\n)\n# Active les foreign keys sur SQLite (désactivées par défaut)\nif \"sqlite\" in _url:\n    @event.listens_for(engine, \"connect\")\n    def _set_sqlite_pragma(dbapi_connection, _connection_record):\n        cursor = dbapi_connection.cursor()",
         "detail": "app.infrastructure.database",
         "documentation": {}
     },
@@ -800,7 +1219,7 @@
         "kind": 5,
         "importPath": "app.infrastructure.database",
         "description": "app.infrastructure.database",
-        "peekOfCode": "SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)\nBase = declarative_base()\n# Dépendance pour obtenir une session DB dans les routes\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()",
+        "peekOfCode": "SessionLocal = sessionmaker(\n    bind=engine,\n    autocommit=False,\n    autoflush=False,\n)\n# Classe de base pour tous les modèles SQLAlchemy\nBase = declarative_base()\n# ==============================================================================\n# DÉPENDANCE FASTAPI\n# ==============================================================================",
         "detail": "app.infrastructure.database",
         "documentation": {}
     },
@@ -809,88 +1228,52 @@
         "kind": 5,
         "importPath": "app.infrastructure.database",
         "description": "app.infrastructure.database",
-        "peekOfCode": "Base = declarative_base()\n# Dépendance pour obtenir une session DB dans les routes\ndef get_db():\n    db = SessionLocal()\n    try:\n        yield db\n    finally:\n        db.close()",
+        "peekOfCode": "Base = declarative_base()\n# ==============================================================================\n# DÉPENDANCE FASTAPI\n# ==============================================================================\ndef get_db():\n    \"\"\"\n    Générateur de session DB — à injecter via Depends(get_db).\n    Garantit la fermeture de la session même en cas d'exception.\n    Usage dans une route :\n        @router.get(\"/\")",
         "detail": "app.infrastructure.database",
         "documentation": {}
     },
     {
-        "label": "LoginForm",
-        "kind": 6,
-        "importPath": "app.presentation.web.route_auth",
-        "description": "app.presentation.web.route_auth",
-        "peekOfCode": "class LoginForm(BaseModel):\n    email_or_username: str\n    password: str\nclass RegisterForm(BaseModel):\n    email: str\n    username: str\n    password: str\n    full_name: str = \"\"\n# Page de connexion (GET)\n@router.get(\"/login\", response_class=HTMLResponse)",
-        "detail": "app.presentation.web.route_auth",
+        "label": "create_tables",
+        "kind": 2,
+        "importPath": "app.infrastructure.init_db",
+        "description": "app.infrastructure.init_db",
+        "peekOfCode": "def create_tables() -> None:\n    \"\"\"\n    Crée toutes les tables déclarées dans les modèles.\n    ⚠️  Importer les modèles AVANT d'appeler cette fonction\n        pour que SQLAlchemy les connaisse.\n    \"\"\"\n    # Ces imports sont obligatoires — ils enregistrent les modèles dans Base.metadata\n    from app.repositories import models  # noqa: F401\n    print(\"📦 Création des tables...\")\n    Base.metadata.create_all(bind=engine)",
+        "detail": "app.infrastructure.init_db",
         "documentation": {}
     },
     {
-        "label": "RegisterForm",
-        "kind": 6,
-        "importPath": "app.presentation.web.route_auth",
-        "description": "app.presentation.web.route_auth",
-        "peekOfCode": "class RegisterForm(BaseModel):\n    email: str\n    username: str\n    password: str\n    full_name: str = \"\"\n# Page de connexion (GET)\n@router.get(\"/login\", response_class=HTMLResponse)\nasync def login_page(request: Request):\n    return templates.TemplateResponse(\"login.html\", {\"request\": request})\n# Traitement du formulaire de connexion (POST)",
-        "detail": "app.presentation.web.route_auth",
+        "label": "seed_roles",
+        "kind": 2,
+        "importPath": "app.infrastructure.init_db",
+        "description": "app.infrastructure.init_db",
+        "peekOfCode": "def seed_roles(db: Session) -> None:\n    \"\"\"Insère les rôles de base s'ils n'existent pas encore.\"\"\"\n    from app.repositories.models import Role\n    default_roles = [\n        Role(name=\"user\",   description=\"Utilisateur standard\"),\n        Role(name=\"editor\", description=\"Peut publier et éditer des documents\"),\n        Role(name=\"admin\",  description=\"Accès complet à l'administration\"),\n    ]\n    for role in default_roles:\n        exists = db.query(Role).filter(Role.name == role.name).first()",
+        "detail": "app.infrastructure.init_db",
         "documentation": {}
     },
     {
-        "label": "CURRENT_DIR",
-        "kind": 5,
-        "importPath": "app.presentation.web.route_auth",
-        "description": "app.presentation.web.route_auth",
-        "peekOfCode": "CURRENT_DIR = Path(__file__).resolve().parent\n# app/presentation/templates\nTEMPLATES_DIR = CURRENT_DIR.parent / \"templates\"\n# =========================================================\n# ROUTER\n# =========================================================\nrouter = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)",
-        "detail": "app.presentation.web.route_auth",
+        "label": "seed_admin",
+        "kind": 2,
+        "importPath": "app.infrastructure.init_db",
+        "description": "app.infrastructure.init_db",
+        "peekOfCode": "def seed_admin(db: Session) -> None:\n    \"\"\"\n    Crée un compte administrateur par défaut si aucun admin n'existe.\n    ⚠️  Changer le mot de passe immédiatement en production.\n    \"\"\"\n    from app.repositories.models import Role, User\n    from app.security.security_password import get_password_hash\n    admin_email = \"admin@bibliotheque.local\"\n    existing = db.query(User).filter(User.email == admin_email).first()\n    if existing:",
+        "detail": "app.infrastructure.init_db",
         "documentation": {}
     },
     {
-        "label": "TEMPLATES_DIR",
-        "kind": 5,
-        "importPath": "app.presentation.web.route_auth",
-        "description": "app.presentation.web.route_auth",
-        "peekOfCode": "TEMPLATES_DIR = CURRENT_DIR.parent / \"templates\"\n# =========================================================\n# ROUTER\n# =========================================================\nrouter = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)\n# =========================================================\n# JINJA TEMPLATES",
-        "detail": "app.presentation.web.route_auth",
+        "label": "init_db",
+        "kind": 2,
+        "importPath": "app.infrastructure.init_db",
+        "description": "app.infrastructure.init_db",
+        "peekOfCode": "def init_db() -> None:\n    \"\"\"Point d'entrée principal — crée les tables puis seed les données.\"\"\"\n    create_tables()\n    db = SessionLocal()\n    try:\n        print(\"\\n🌱 Seed des données initiales...\")\n        seed_roles(db)\n        seed_admin(db)\n        print(\"\\n🎉 Base de données prête.\")\n    finally:",
+        "detail": "app.infrastructure.init_db",
         "documentation": {}
     },
     {
-        "label": "router",
-        "kind": 5,
-        "importPath": "app.presentation.web.route_auth",
-        "description": "app.presentation.web.route_auth",
-        "peekOfCode": "router = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)\n# =========================================================\n# JINJA TEMPLATES\n# =========================================================\ntemplates = Jinja2Templates(\n    directory=str(TEMPLATES_DIR)\n)",
-        "detail": "app.presentation.web.route_auth",
-        "documentation": {}
-    },
-    {
-        "label": "templates",
-        "kind": 5,
-        "importPath": "app.presentation.web.route_auth",
-        "description": "app.presentation.web.route_auth",
-        "peekOfCode": "templates = Jinja2Templates(\n    directory=str(TEMPLATES_DIR)\n)\nclass LoginForm(BaseModel):\n    email_or_username: str\n    password: str\nclass RegisterForm(BaseModel):\n    email: str\n    username: str\n    password: str",
-        "detail": "app.presentation.web.route_auth",
-        "documentation": {}
-    },
-    {
-        "label": "CURRENT_DIR",
-        "kind": 5,
+        "label": "get_global_context",
+        "kind": 2,
         "importPath": "app.presentation.web.routes",
         "description": "app.presentation.web.routes",
-        "peekOfCode": "CURRENT_DIR = Path(__file__).resolve().parent\n# app/presentation/templates\nTEMPLATES_DIR = CURRENT_DIR.parent / \"templates\"\n# =========================================================\n# ROUTER\n# =========================================================\nrouter = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)",
-        "detail": "app.presentation.web.routes",
-        "documentation": {}
-    },
-    {
-        "label": "TEMPLATES_DIR",
-        "kind": 5,
-        "importPath": "app.presentation.web.routes",
-        "description": "app.presentation.web.routes",
-        "peekOfCode": "TEMPLATES_DIR = CURRENT_DIR.parent / \"templates\"\n# =========================================================\n# ROUTER\n# =========================================================\nrouter = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)\n# =========================================================\n# JINJA TEMPLATES",
-        "detail": "app.presentation.web.routes",
-        "documentation": {}
-    },
-    {
-        "label": "router",
-        "kind": 5,
-        "importPath": "app.presentation.web.routes",
-        "description": "app.presentation.web.routes",
-        "peekOfCode": "router = APIRouter(\n    prefix=\"\",\n    tags=[\"web\"]\n)\n# =========================================================\n# JINJA TEMPLATES\n# =========================================================\ntemplates = Jinja2Templates(\n    directory=str(TEMPLATES_DIR)\n)",
+        "peekOfCode": "def get_global_context(request: Request, current_user=None) -> dict:\n    \"\"\"Contexte global injecté dans tous les templates.\"\"\"\n    return {\n        \"request\":         request,\n        \"current_user\":    current_user,\n        \"app_name\":        settings.branding.brand_name,\n        \"app_tagline\":     settings.branding.brand_tagline,\n        \"app_logo\":        settings.branding.brand_logo_emoji,\n        \"disciplines\":     settings.disciplines.disciplines,\n        \"content_types\":   settings.content_types.types,",
         "detail": "app.presentation.web.routes",
         "documentation": {}
     },
@@ -899,71 +1282,17 @@
         "kind": 5,
         "importPath": "app.presentation.web.routes",
         "description": "app.presentation.web.routes",
-        "peekOfCode": "templates = Jinja2Templates(\n    directory=str(TEMPLATES_DIR)\n)\n# =========================================================\n# DONNÉES DE DÉMONSTRATION\n# =========================================================\nSAMPLE_RECENT_DOCUMENTS = [\n    {\n        \"id\": 1,\n        \"title\": \"Introduction à l'IA\",",
+        "peekOfCode": "templates = Jinja2Templates(directory=str(settings.paths.templates_dir))\ndef get_global_context(request: Request, current_user=None) -> dict:\n    \"\"\"Contexte global injecté dans tous les templates.\"\"\"\n    return {\n        \"request\":         request,\n        \"current_user\":    current_user,\n        \"app_name\":        settings.branding.brand_name,\n        \"app_tagline\":     settings.branding.brand_tagline,\n        \"app_logo\":        settings.branding.brand_logo_emoji,\n        \"disciplines\":     settings.disciplines.disciplines,",
         "detail": "app.presentation.web.routes",
         "documentation": {}
     },
     {
-        "label": "SAMPLE_RECENT_DOCUMENTS",
+        "label": "router",
         "kind": 5,
         "importPath": "app.presentation.web.routes",
         "description": "app.presentation.web.routes",
-        "peekOfCode": "SAMPLE_RECENT_DOCUMENTS = [\n    {\n        \"id\": 1,\n        \"title\": \"Introduction à l'IA\",\n        \"description\": \"Guide complet sur les concepts fondamentaux\",\n        \"type\": \"Ouvrage\",\n        \"author\": \"Dr. Martin\",\n        \"collection\": \"Sciences Informatiques\",\n        \"cover_image\": \"https://images.unsplash.com/photo-1516979187457-635ffe35ff15?w=300&h=400&fit=crop\"\n    },",
+        "peekOfCode": "router = APIRouter(prefix=\"\", tags=[\"web\"])\n# ------------------------------------------------------------------------------\n# Pages publiques\n# ------------------------------------------------------------------------------\n@router.get(\"/\", response_class=HTMLResponse)\nasync def homepage(\n    request: Request,\n    current_user=Depends(get_current_user_optional),\n    db: Session = Depends(get_db),\n):",
         "detail": "app.presentation.web.routes",
-        "documentation": {}
-    },
-    {
-        "label": "SAMPLE_TRENDING_DOCUMENTS",
-        "kind": 5,
-        "importPath": "app.presentation.web.routes",
-        "description": "app.presentation.web.routes",
-        "peekOfCode": "SAMPLE_TRENDING_DOCUMENTS = [\n    {\n        \"id\": 5,\n        \"title\": \"Cybersécurité 2026\",\n        \"description\": \"Menaces et solutions actuelles\",\n        \"type\": \"Ouvrage\",\n        \"author\": \"Expert Security\",\n        \"collection\": \"Tech\",\n        \"cover_image\": \"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=300&h=400&fit=crop\"\n    },",
-        "detail": "app.presentation.web.routes",
-        "documentation": {}
-    },
-    {
-        "label": "FEATURED_COLLECTIONS",
-        "kind": 5,
-        "importPath": "app.presentation.web.routes",
-        "description": "app.presentation.web.routes",
-        "peekOfCode": "FEATURED_COLLECTIONS = [\n    {\n        \"name\": \"Intelligence Artificielle\",\n        \"description\": (\n            \"Explorez les frontières de l'IA : \"\n            \"machine learning, deep learning et applications\"\n        ),\n        \"icon\": \"🔬\",\n        \"count\": 24\n    },",
-        "detail": "app.presentation.web.routes",
-        "documentation": {}
-    },
-    {
-        "label": "Collection",
-        "kind": 6,
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "peekOfCode": "class Collection(Base):\n    __tablename__ = \"collections\"\n    id = Column(Integer, primary_key=True, index=True)\n    name = Column(String, unique=True, index=True)\n    description = Column(Text, nullable=True)\n    slug = Column(String, unique=True, index=True)\n    documents = relationship(\"Document\", back_populates=\"collection\")\nclass Author(Base):\n    __tablename__ = \"authors\"\n    id = Column(Integer, primary_key=True, index=True)",
-        "detail": "app.repositories.models",
-        "documentation": {}
-    },
-    {
-        "label": "Author",
-        "kind": 6,
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "peekOfCode": "class Author(Base):\n    __tablename__ = \"authors\"\n    id = Column(Integer, primary_key=True, index=True)\n    first_name = Column(String)\n    last_name = Column(String)\n    bio = Column(Text, nullable=True)\n    documents = relationship(\"Document\", back_populates=\"author\")\nclass Tag(Base):\n    __tablename__ = \"tags\"\n    id = Column(Integer, primary_key=True, index=True)",
-        "detail": "app.repositories.models",
-        "documentation": {}
-    },
-    {
-        "label": "Tag",
-        "kind": 6,
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "peekOfCode": "class Tag(Base):\n    __tablename__ = \"tags\"\n    id = Column(Integer, primary_key=True, index=True)\n    name = Column(String, unique=True, index=True)\n    documents = relationship(\"Document\", secondary=document_tag, back_populates=\"tags\")\nclass Document(Base):\n    __tablename__ = \"documents\"\n    id = Column(Integer, primary_key=True, index=True)\n    title = Column(String, index=True)\n    subtitle = Column(String, nullable=True)",
-        "detail": "app.repositories.models",
-        "documentation": {}
-    },
-    {
-        "label": "Document",
-        "kind": 6,
-        "importPath": "app.repositories.models",
-        "description": "app.repositories.models",
-        "peekOfCode": "class Document(Base):\n    __tablename__ = \"documents\"\n    id = Column(Integer, primary_key=True, index=True)\n    title = Column(String, index=True)\n    subtitle = Column(String, nullable=True)\n    description = Column(Text, nullable=True)\n    cover_url = Column(String, nullable=True)\n    pdf_url = Column(String, nullable=True)\n    date_publication = Column(Date, nullable=True)\n    pages = Column(Integer, nullable=True)",
-        "detail": "app.repositories.models",
         "documentation": {}
     },
     {
@@ -971,7 +1300,7 @@
         "kind": 6,
         "importPath": "app.repositories.models",
         "description": "app.repositories.models",
-        "peekOfCode": "class Role(Base):\n    __tablename__ = \"roles\"\n    id = Column(Integer, primary_key=True, index=True)\n    name = Column(String, unique=True, index=True)  # \"admin\", \"user\", \"editor\"\n    description = Column(String, nullable=True)\n    users = relationship(\"User\", secondary=user_role, back_populates=\"roles\")\nclass User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    email = Column(String, unique=True, index=True, nullable=False)",
+        "peekOfCode": "class Role(Base):\n    \"\"\"\n    Rôle attribué à un utilisateur (ex: \"admin\", \"editor\", \"user\").\n    Un utilisateur peut avoir plusieurs rôles.\n    \"\"\"\n    __tablename__ = \"roles\"\n    id          = Column(Integer, primary_key=True, index=True)\n    name        = Column(String(50), unique=True, index=True, nullable=False)\n    description = Column(String(255), nullable=True)\n    # Relation inverse vers User",
         "detail": "app.repositories.models",
         "documentation": {}
     },
@@ -980,7 +1309,7 @@
         "kind": 6,
         "importPath": "app.repositories.models",
         "description": "app.repositories.models",
-        "peekOfCode": "class User(Base):\n    __tablename__ = \"users\"\n    id = Column(Integer, primary_key=True, index=True)\n    email = Column(String, unique=True, index=True, nullable=False)\n    username = Column(String, unique=True, index=True, nullable=False)\n    hashed_password = Column(String, nullable=False)\n    full_name = Column(String, nullable=True)\n    is_active = Column(Boolean, default=True)\n    is_verified = Column(Boolean, default=False)\n    created_at = Column(DateTime, default=datetime.utcnow)",
+        "peekOfCode": "class User(Base):\n    \"\"\"\n    Compte utilisateur de la plateforme.\n    Champs notables :\n        is_active    → False = compte désactivé (sans suppression)\n        is_verified  → True  = email confirmé\n        last_login   → mis à jour à chaque connexion réussie\n    \"\"\"\n    __tablename__ = \"users\"\n    id              = Column(Integer, primary_key=True, index=True)",
         "detail": "app.repositories.models",
         "documentation": {}
     },
@@ -989,16 +1318,16 @@
         "kind": 6,
         "importPath": "app.repositories.models",
         "description": "app.repositories.models",
-        "peekOfCode": "class TokenBlacklist(Base):\n    __tablename__ = \"token_blacklist\"\n    id = Column(Integer, primary_key=True, index=True)\n    jti = Column(String, unique=True, index=True)  # JWT ID\n    expires_at = Column(DateTime)\n    created_at = Column(DateTime, default=datetime.utcnow)",
+        "peekOfCode": "class TokenBlacklist(Base):\n    \"\"\"\n    Tokens JWT révoqués (stockés après déconnexion explicite).\n    Le champ `jti` (JWT ID) est l'identifiant unique du token.\n    Une tâche de nettoyage périodique peut supprimer les entrées\n    dont `expires_at` est dépassé.\n    \"\"\"\n    __tablename__ = \"token_blacklist\"\n    id         = Column(Integer, primary_key=True, index=True)\n    jti        = Column(String(255), unique=True, index=True, nullable=False)",
         "detail": "app.repositories.models",
         "documentation": {}
     },
     {
-        "label": "document_tag",
-        "kind": 5,
+        "label": "UserSession",
+        "kind": 6,
         "importPath": "app.repositories.models",
         "description": "app.repositories.models",
-        "peekOfCode": "document_tag = Table(\n    \"document_tag\",\n    Base.metadata,\n    Column(\"document_id\", Integer, ForeignKey(\"documents.id\")),\n    Column(\"tag_id\", Integer, ForeignKey(\"tags.id\")),\n)\nclass Collection(Base):\n    __tablename__ = \"collections\"\n    id = Column(Integer, primary_key=True, index=True)\n    name = Column(String, unique=True, index=True)",
+        "peekOfCode": "class UserSession(Base):\n    __tablename__ = \"user_sessions\"\n    id = Column(String(64), primary_key=True, index=True)   # session_id (UUID)\n    user_id = Column(Integer, ForeignKey(\"users.id\"), nullable=False)\n    created_at = Column(DateTime(timezone=True), default=datetime.utcnow)\n    expires_at = Column(DateTime(timezone=True), nullable=False)\n    last_activity = Column(DateTime(timezone=True), default=datetime.utcnow)\n    ip_address = Column(String(45), nullable=True)\n    user_agent = Column(String(256), nullable=True)\n    is_revoked = Column(Boolean, default=False)",
         "detail": "app.repositories.models",
         "documentation": {}
     },
@@ -1007,8 +1336,116 @@
         "kind": 5,
         "importPath": "app.repositories.models",
         "description": "app.repositories.models",
-        "peekOfCode": "user_role = Table(\n    \"user_role\",\n    Base.metadata,\n    Column(\"user_id\", Integer, ForeignKey(\"users.id\")),\n    Column(\"role_id\", Integer, ForeignKey(\"roles.id\")),\n)\nclass Role(Base):\n    __tablename__ = \"roles\"\n    id = Column(Integer, primary_key=True, index=True)\n    name = Column(String, unique=True, index=True)  # \"admin\", \"user\", \"editor\"",
+        "peekOfCode": "user_role = Table(\n    \"user_role\",\n    Base.metadata,\n    Column(\"user_id\", Integer, ForeignKey(\"users.id\"), primary_key=True),\n    Column(\"role_id\", Integer, ForeignKey(\"roles.id\"), primary_key=True),\n)\nclass Role(Base):\n    \"\"\"\n    Rôle attribué à un utilisateur (ex: \"admin\", \"editor\", \"user\").\n    Un utilisateur peut avoir plusieurs rôles.",
         "detail": "app.repositories.models",
+        "documentation": {}
+    },
+    {
+        "label": "SessionRepository",
+        "kind": 6,
+        "importPath": "app.repositories.session_repository",
+        "description": "app.repositories.session_repository",
+        "peekOfCode": "class SessionRepository:\n    def __init__(self, db: Session):\n        self.db = db\n    def create_session(self, user_id: int, session_id: str, ip: str, ua: str, ttl_seconds: int = 3600) -> UserSession:\n        now = datetime.now(timezone.utc)\n        session = UserSession(\n            id=session_id,\n            user_id=user_id,\n            created_at=now,\n            expires_at=now + timedelta(seconds=ttl_seconds),",
+        "detail": "app.repositories.session_repository",
+        "documentation": {}
+    },
+    {
+        "label": "UserRepository",
+        "kind": 6,
+        "importPath": "app.repositories.user_repository",
+        "description": "app.repositories.user_repository",
+        "peekOfCode": "class UserRepository:\n    \"\"\"CRUD et requêtes métier sur la table users.\"\"\"\n    def __init__(self, db: Session) -> None:\n        self.db = db\n    # ------------------------------------------------------------------\n    # Lecture\n    # ------------------------------------------------------------------\n    def get_by_id(self, user_id: int) -> Optional[User]:\n        return (\n            self.db.query(User)",
+        "detail": "app.repositories.user_repository",
+        "documentation": {}
+    },
+    {
+        "label": "UserRegisterRequest",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class UserRegisterRequest(BaseModel):\n    \"\"\"\n    Étape 1 — l'utilisateur saisit prénom, nom, username, email.\n    Pas de mot de passe à ce stade.\n    \"\"\"\n    email:      EmailStr = Field(..., description=\"Adresse email unique\")\n    username:   str      = Field(..., min_length=3, max_length=50)\n    first_name: str      = Field(..., min_length=2, max_length=100)\n    last_name:  str      = Field(..., min_length=2, max_length=100)\n    # Mot de passe volontairement absent — défini en étape 2",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "UserRegisterResponse",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class UserRegisterResponse(BaseModel):\n    \"\"\"Réponse après inscription réussie (étape 1).\"\"\"\n    message:  str\n    email:    EmailStr\n    username: str\n    model_config = {\"from_attributes\": True}\n# ==============================================================================\n# SECTION 2 — DÉFINITION DU MOT DE PASSE (étape 2, après vérification email)\n# ==============================================================================\nclass SetPasswordRequest(BaseModel):",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "SetPasswordRequest",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class SetPasswordRequest(BaseModel):\n    \"\"\"\n    Étape 2 — l'utilisateur définit son mot de passe après avoir cliqué\n    sur le lien de confirmation.\n    \"\"\"\n    token:            str = Field(..., description=\"Token de vérification email\")\n    password:         str = Field(..., min_length=8, max_length=128)\n    confirm_password: str = Field(..., min_length=8, max_length=128)\n    @field_validator(\"password\")\n    @classmethod",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "UserLoginRequest",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class UserLoginRequest(BaseModel):\n    \"\"\"Payload de connexion — accepte email ou username.\"\"\"\n    identifier: str = Field(..., description=\"Email ou nom d'utilisateur\")\n    password:   str = Field(..., min_length=1)\nclass TokenResponse(BaseModel):\n    \"\"\"Réponse JWT après connexion réussie (API).\"\"\"\n    access_token:  str\n    refresh_token: str\n    token_type:    str = \"bearer\"\n    expires_in:    int = Field(..., description=\"Durée de validité en secondes\")",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "TokenResponse",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class TokenResponse(BaseModel):\n    \"\"\"Réponse JWT après connexion réussie (API).\"\"\"\n    access_token:  str\n    refresh_token: str\n    token_type:    str = \"bearer\"\n    expires_in:    int = Field(..., description=\"Durée de validité en secondes\")\nclass RefreshTokenRequest(BaseModel):\n    \"\"\"Payload pour le renouvellement du token.\"\"\"\n    refresh_token: str\n# ==============================================================================",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "RefreshTokenRequest",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class RefreshTokenRequest(BaseModel):\n    \"\"\"Payload pour le renouvellement du token.\"\"\"\n    refresh_token: str\n# ==============================================================================\n# SECTION 4 — PROFIL UTILISATEUR\n# ==============================================================================\nclass UserProfileResponse(BaseModel):\n    \"\"\"Profil utilisateur exposé dans les réponses API.\"\"\"\n    id:          int\n    email:       EmailStr",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "UserProfileResponse",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class UserProfileResponse(BaseModel):\n    \"\"\"Profil utilisateur exposé dans les réponses API.\"\"\"\n    id:          int\n    email:       EmailStr\n    username:    str\n    first_name:  str\n    last_name:   str\n    full_name:   str\n    is_active:   bool\n    is_verified: bool",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "EmailVerificationRequest",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class EmailVerificationRequest(BaseModel):\n    \"\"\"Token de vérification reçu par email.\"\"\"\n    token: str\nclass PasswordResetRequest(BaseModel):\n    \"\"\"Demande de réinitialisation de mot de passe.\"\"\"\n    email: EmailStr\nclass PasswordResetConfirm(BaseModel):\n    \"\"\"Confirmation avec nouveau mot de passe.\"\"\"\n    token:            str\n    new_password:     str = Field(..., min_length=8, max_length=128)",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "PasswordResetRequest",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class PasswordResetRequest(BaseModel):\n    \"\"\"Demande de réinitialisation de mot de passe.\"\"\"\n    email: EmailStr\nclass PasswordResetConfirm(BaseModel):\n    \"\"\"Confirmation avec nouveau mot de passe.\"\"\"\n    token:            str\n    new_password:     str = Field(..., min_length=8, max_length=128)\n    confirm_password: str = Field(..., min_length=8, max_length=128)\n    @model_validator(mode=\"after\")\n    def passwords_match(self) -> \"PasswordResetConfirm\":",
+        "detail": "app.schemas.auth",
+        "documentation": {}
+    },
+    {
+        "label": "PasswordResetConfirm",
+        "kind": 6,
+        "importPath": "app.schemas.auth",
+        "description": "app.schemas.auth",
+        "peekOfCode": "class PasswordResetConfirm(BaseModel):\n    \"\"\"Confirmation avec nouveau mot de passe.\"\"\"\n    token:            str\n    new_password:     str = Field(..., min_length=8, max_length=128)\n    confirm_password: str = Field(..., min_length=8, max_length=128)\n    @model_validator(mode=\"after\")\n    def passwords_match(self) -> \"PasswordResetConfirm\":\n        if self.new_password != self.confirm_password:\n            raise ValueError(\"Les mots de passe ne correspondent pas\")\n        return self",
+        "detail": "app.schemas.auth",
         "documentation": {}
     },
     {
@@ -1016,16 +1453,7 @@
         "kind": 2,
         "importPath": "app.security.depends",
         "description": "app.security.depends",
-        "peekOfCode": "def has_role(required_role: str):\n    def role_checker(user: User = Depends(get_current_active_user)):\n        if not any(role.name == required_role for role in user.roles):\n            raise HTTPException(status_code=403, detail=\"Permission insuffisante\")\n        return user\n    return role_checker",
-        "detail": "app.security.depends",
-        "documentation": {}
-    },
-    {
-        "label": "oauth2_scheme",
-        "kind": 5,
-        "importPath": "app.security.depends",
-        "description": "app.security.depends",
-        "peekOfCode": "oauth2_scheme = OAuth2PasswordBearer(tokenUrl=\"/api/auth/login\", auto_error=False)\nasync def get_current_user(\n    token: Optional[str] = Depends(oauth2_scheme),\n    db: Session = Depends(get_db)\n) -> User:\n    credentials_exception = HTTPException(\n        status_code=status.HTTP_401_UNAUTHORIZED,\n        detail=\"Identifiants invalides\",\n        headers={\"WWW-Authenticate\": \"Bearer\"},\n    )",
+        "peekOfCode": "def has_role(required_role: str):\n    \"\"\"\n    Factory de dépendance pour le contrôle d'accès basé sur les rôles.\n    Usage :\n        @router.get(\"/admin\", dependencies=[Depends(has_role(\"admin\"))])\n    \"\"\"\n    def role_checker(user: User = Depends(get_current_active_user)) -> User:\n        if not any(role.name == required_role for role in user.roles):\n            raise HTTPException(\n                status_code=status.HTTP_403_FORBIDDEN,",
         "detail": "app.security.depends",
         "documentation": {}
     },
@@ -1034,7 +1462,7 @@
         "kind": 2,
         "importPath": "app.security.security_password",
         "description": "app.security.security_password",
-        "peekOfCode": "def verify_password(plain_password: str, hashed_password: str) -> bool:\n    return pwd_context.verify(plain_password, hashed_password)\ndef get_password_hash(password: str) -> str:\n    return pwd_context.hash(password)\ndef create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:\n    to_encode = data.copy()\n    if expires_delta:\n        expire = datetime.now(timezone.utc) + expires_delta\n    else:\n        expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)",
+        "peekOfCode": "def verify_password(plain_password: str, hashed_password: str) -> bool:\n    \"\"\"Vérifie qu'un mot de passe en clair correspond au hash stocké.\"\"\"\n    return bcrypt.checkpw(\n        _prepare_password(plain_password),\n        hashed_password.encode(\"utf-8\"),\n    )\ndef get_password_hash(password: str) -> str:\n    \"\"\"Retourne le hash bcrypt d'un mot de passe sous forme de string.\"\"\"\n    salt   = bcrypt.gensalt(rounds=_BCRYPT_ROUNDS)\n    hashed = bcrypt.hashpw(_prepare_password(password), salt)",
         "detail": "app.security.security_password",
         "documentation": {}
     },
@@ -1043,7 +1471,7 @@
         "kind": 2,
         "importPath": "app.security.security_password",
         "description": "app.security.security_password",
-        "peekOfCode": "def get_password_hash(password: str) -> str:\n    return pwd_context.hash(password)\ndef create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:\n    to_encode = data.copy()\n    if expires_delta:\n        expire = datetime.now(timezone.utc) + expires_delta\n    else:\n        expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)\n    to_encode.update({\"exp\": expire})\n    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)",
+        "peekOfCode": "def get_password_hash(password: str) -> str:\n    \"\"\"Retourne le hash bcrypt d'un mot de passe sous forme de string.\"\"\"\n    salt   = bcrypt.gensalt(rounds=_BCRYPT_ROUNDS)\n    hashed = bcrypt.hashpw(_prepare_password(password), salt)\n    return hashed.decode(\"utf-8\")\n# ==============================================================================\n# TOKENS JWT\n# ==============================================================================\ndef create_access_token(\n    data: dict,",
         "detail": "app.security.security_password",
         "documentation": {}
     },
@@ -1052,7 +1480,7 @@
         "kind": 2,
         "importPath": "app.security.security_password",
         "description": "app.security.security_password",
-        "peekOfCode": "def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:\n    to_encode = data.copy()\n    if expires_delta:\n        expire = datetime.now(timezone.utc) + expires_delta\n    else:\n        expire = datetime.now(timezone.utc) + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)\n    to_encode.update({\"exp\": expire})\n    encoded_jwt = jwt.encode(to_encode, SECRET_KEY, algorithm=ALGORITHM)\n    return encoded_jwt\ndef decode_access_token(token: str) -> dict:",
+        "peekOfCode": "def create_access_token(\n    data: dict,\n    expires_delta: Optional[timedelta] = None,\n) -> str:\n    \"\"\"\n    Crée un JWT signé avec les paramètres de SecuritySettings.\n    Args:\n        data:          Payload à encoder (doit contenir \"sub\").\n        expires_delta: Durée de validité ; si omise, utilise\n                       settings.security.access_token_expire_minutes.",
         "detail": "app.security.security_password",
         "documentation": {}
     },
@@ -1061,44 +1489,35 @@
         "kind": 2,
         "importPath": "app.security.security_password",
         "description": "app.security.security_password",
-        "peekOfCode": "def decode_access_token(token: str) -> dict:\n    return jwt.decode(token, SECRET_KEY, algorithms=[ALGORITHM])",
+        "peekOfCode": "def decode_access_token(token: str) -> dict:\n    \"\"\"\n    Décode et valide un JWT.\n    Lève jose.JWTError si le token est invalide ou expiré.\n    \"\"\"\n    return jwt.decode(\n        token,\n        settings.security.secret_key,\n        algorithms=[settings.security.algorithm],\n    )",
         "detail": "app.security.security_password",
         "documentation": {}
     },
     {
-        "label": "pwd_context",
+        "label": "_BCRYPT_ROUNDS",
         "kind": 5,
         "importPath": "app.security.security_password",
         "description": "app.security.security_password",
-        "peekOfCode": "pwd_context = CryptContext(schemes=[\"bcrypt\"], deprecated=\"auto\")\n# JWT settings\nSECRET_KEY = os.getenv(\"SECRET_KEY\", \"votre_cle_secrete_tres_longue_et_aleatoire_ici_changez_moi\")\nALGORITHM = \"HS256\"\nACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv(\"ACCESS_TOKEN_EXPIRE_MINUTES\", \"30\"))\ndef verify_password(plain_password: str, hashed_password: str) -> bool:\n    return pwd_context.verify(plain_password, hashed_password)\ndef get_password_hash(password: str) -> str:\n    return pwd_context.hash(password)\ndef create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:",
+        "peekOfCode": "_BCRYPT_ROUNDS = 12\ndef _prepare_password(password: str) -> bytes:\n    \"\"\"\n    Pré-hache le mot de passe avec SHA-256 avant bcrypt.\n    Pourquoi :\n        - bcrypt est limité à 72 bytes — au-delà, les bytes supplémentaires\n          sont ignorés, ce qui crée une collision entre deux mots de passe\n          partageant les mêmes 72 premiers bytes.\n        - SHA-256 produit toujours 32 bytes encodés en base64 (44 bytes),\n          bien en dessous de la limite — le mot de passe entier est donc",
         "detail": "app.security.security_password",
         "documentation": {}
     },
     {
-        "label": "SECRET_KEY",
-        "kind": 5,
-        "importPath": "app.security.security_password",
-        "description": "app.security.security_password",
-        "peekOfCode": "SECRET_KEY = os.getenv(\"SECRET_KEY\", \"votre_cle_secrete_tres_longue_et_aleatoire_ici_changez_moi\")\nALGORITHM = \"HS256\"\nACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv(\"ACCESS_TOKEN_EXPIRE_MINUTES\", \"30\"))\ndef verify_password(plain_password: str, hashed_password: str) -> bool:\n    return pwd_context.verify(plain_password, hashed_password)\ndef get_password_hash(password: str) -> str:\n    return pwd_context.hash(password)\ndef create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:\n    to_encode = data.copy()\n    if expires_delta:",
-        "detail": "app.security.security_password",
+        "label": "AuthService",
+        "kind": 6,
+        "importPath": "app.services.auth_service",
+        "description": "app.services.auth_service",
+        "peekOfCode": "class AuthService:\n    \"\"\"\n    Service d'authentification par sessions HTTP.\n    Chaque session est stockée en base, liée à l'IP et au User-Agent.\n    \"\"\"\n    def __init__(self, db: Session, request: Optional[Request] = None):\n        self.db = db\n        self.request = request\n        self.user_repo = UserRepository(db)\n        self.session_repo = SessionRepository(db)",
+        "detail": "app.services.auth_service",
         "documentation": {}
     },
     {
-        "label": "ALGORITHM",
+        "label": "SESSION_TTL_SECONDS",
         "kind": 5,
-        "importPath": "app.security.security_password",
-        "description": "app.security.security_password",
-        "peekOfCode": "ALGORITHM = \"HS256\"\nACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv(\"ACCESS_TOKEN_EXPIRE_MINUTES\", \"30\"))\ndef verify_password(plain_password: str, hashed_password: str) -> bool:\n    return pwd_context.verify(plain_password, hashed_password)\ndef get_password_hash(password: str) -> str:\n    return pwd_context.hash(password)\ndef create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:\n    to_encode = data.copy()\n    if expires_delta:\n        expire = datetime.now(timezone.utc) + expires_delta",
-        "detail": "app.security.security_password",
-        "documentation": {}
-    },
-    {
-        "label": "ACCESS_TOKEN_EXPIRE_MINUTES",
-        "kind": 5,
-        "importPath": "app.security.security_password",
-        "description": "app.security.security_password",
-        "peekOfCode": "ACCESS_TOKEN_EXPIRE_MINUTES = int(os.getenv(\"ACCESS_TOKEN_EXPIRE_MINUTES\", \"30\"))\ndef verify_password(plain_password: str, hashed_password: str) -> bool:\n    return pwd_context.verify(plain_password, hashed_password)\ndef get_password_hash(password: str) -> str:\n    return pwd_context.hash(password)\ndef create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -> str:\n    to_encode = data.copy()\n    if expires_delta:\n        expire = datetime.now(timezone.utc) + expires_delta\n    else:",
-        "detail": "app.security.security_password",
+        "importPath": "app.services.auth_service",
+        "description": "app.services.auth_service",
+        "peekOfCode": "SESSION_TTL_SECONDS = 3600\nclass AuthService:\n    \"\"\"\n    Service d'authentification par sessions HTTP.\n    Chaque session est stockée en base, liée à l'IP et au User-Agent.\n    \"\"\"\n    def __init__(self, db: Session, request: Optional[Request] = None):\n        self.db = db\n        self.request = request\n        self.user_repo = UserRepository(db)",
+        "detail": "app.services.auth_service",
         "documentation": {}
     },
     {
@@ -1106,26 +1525,107 @@
         "kind": 5,
         "importPath": "main",
         "description": "main",
-        "peekOfCode": "app = FastAPI(\n    title=\"Bibliothèque Numérique\",\n    description=\"Plateforme documentaire premium\",\n    version=\"1.0.0\"\n)\n# Base du projet\nBASE_DIR = Path(__file__).resolve().parent\n# Dossier static\nSTATIC_DIR = BASE_DIR / \"app\" / \"presentation\" / \"web\" / \"static\"\n# Monter les fichiers statiques",
+        "peekOfCode": "app = FastAPI(\n    title=settings.app.name,\n    description=settings.app.description,\n    version=settings.app.version,\n    debug=settings.app.debug,\n    lifespan=lifespan,\n)\n# Fichiers statiques\napp.mount(\n    settings.paths.static_url,",
         "detail": "main",
         "documentation": {}
     },
     {
-        "label": "BASE_DIR",
-        "kind": 5,
-        "importPath": "main",
-        "description": "main",
-        "peekOfCode": "BASE_DIR = Path(__file__).resolve().parent\n# Dossier static\nSTATIC_DIR = BASE_DIR / \"app\" / \"presentation\" / \"web\" / \"static\"\n# Monter les fichiers statiques\napp.mount(\n    \"/static\",\n    StaticFiles(directory=STATIC_DIR),\n    name=\"static\"\n)\n# Inclure les routes web",
-        "detail": "main",
+        "label": "check_config_imports",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_config_imports():\n    \"\"\"Vérifie que les imports fonctionnent\"\"\"\n    print(\"✅ Vérification des imports...\")\n    try:\n        from app.core.config import settings\n        print(\"   ✓ Import settings réussi\")\n        return settings\n    except Exception as e:\n        print(f\"   ✗ Erreur d'import: {e}\")\n        return None",
+        "detail": "validate_config",
         "documentation": {}
     },
     {
-        "label": "STATIC_DIR",
-        "kind": 5,
-        "importPath": "main",
-        "description": "main",
-        "peekOfCode": "STATIC_DIR = BASE_DIR / \"app\" / \"presentation\" / \"web\" / \"static\"\n# Monter les fichiers statiques\napp.mount(\n    \"/static\",\n    StaticFiles(directory=STATIC_DIR),\n    name=\"static\"\n)\n# Inclure les routes web\napp.include_router(web_router)\n# Route de santé",
-        "detail": "main",
+        "label": "check_config_categories",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_config_categories(settings):\n    \"\"\"Vérifie que toutes les catégories existent\"\"\"\n    print(\"\\n✅ Vérification des catégories...\")\n    categories = [\n        'app', 'server', 'paths', 'database', 'security',\n        'colors', 'typography', 'animations', 'branding',\n        'content_types', 'disciplines', 'sample_documents',\n        'document_detail', 'errors'\n    ]\n    for cat in categories:",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "check_app_settings",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_app_settings(settings):\n    \"\"\"Vérifie les settings de l'application\"\"\"\n    print(\"\\n✅ Vérification des settings application...\")\n    checks = [\n        ('APP_NAME', settings.app.APP_NAME),\n        ('APP_VERSION', settings.app.APP_VERSION),\n        ('DEBUG', settings.app.DEBUG),\n    ]\n    for name, value in checks:\n        print(f\"   ✓ {name}: {value}\")",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "check_server_settings",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_server_settings(settings):\n    \"\"\"Vérifie les settings du serveur\"\"\"\n    print(\"\\n✅ Vérification des settings serveur...\")\n    print(f\"   ✓ HOST: {settings.server.HOST}\")\n    print(f\"   ✓ PORT: {settings.server.PORT}\")\n    print(f\"   ✓ RELOAD: {settings.server.RELOAD}\")\ndef check_paths_settings(settings):\n    \"\"\"Vérifie les chemins\"\"\"\n    print(\"\\n✅ Vérification des chemins...\")\n    print(f\"   ✓ BASE_DIR: {settings.paths.BASE_DIR}\")",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "check_paths_settings",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_paths_settings(settings):\n    \"\"\"Vérifie les chemins\"\"\"\n    print(\"\\n✅ Vérification des chemins...\")\n    print(f\"   ✓ BASE_DIR: {settings.paths.BASE_DIR}\")\n    print(f\"   ✓ TEMPLATES_DIR: {settings.paths.TEMPLATES_DIR}\")\n    print(f\"   ✓ STATIC_DIR: {settings.paths.STATIC_DIR}\")\n    print(f\"   ✓ STATIC_URL: {settings.paths.STATIC_URL}\")\ndef check_colors(settings):\n    \"\"\"Vérifie les couleurs\"\"\"\n    print(\"\\n✅ Vérification des couleurs...\")",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "check_colors",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_colors(settings):\n    \"\"\"Vérifie les couleurs\"\"\"\n    print(\"\\n✅ Vérification des couleurs...\")\n    colors = ['PRIMARY', 'ACCENT_GREEN', 'NEUTRAL_LIGHT', 'NEUTRAL_DARK']\n    for color in colors:\n        value = getattr(settings.colors, color)\n        print(f\"   ✓ {color}: {value}\")\ndef check_branding(settings):\n    \"\"\"Vérifie les textes de branding\"\"\"\n    print(\"\\n✅ Vérification du branding...\")",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "check_branding",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_branding(settings):\n    \"\"\"Vérifie les textes de branding\"\"\"\n    print(\"\\n✅ Vérification du branding...\")\n    texts = ['BRAND_NAME', 'HERO_TITLE', 'SEARCH_PLACEHOLDER']\n    for text in texts:\n        value = getattr(settings.branding, text)\n        print(f\"   ✓ {text}: {value}\")\ndef check_data(settings):\n    \"\"\"Vérifie les données de démonstration\"\"\"\n    print(\"\\n✅ Vérification des données...\")",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "check_data",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_data(settings):\n    \"\"\"Vérifie les données de démonstration\"\"\"\n    print(\"\\n✅ Vérification des données...\")\n    recent_count = len(settings.sample_documents.RECENT_DOCUMENTS)\n    print(f\"   ✓ Documents récents: {recent_count}\")\n    trending_count = len(settings.sample_documents.TRENDING_DOCUMENTS)\n    print(f\"   ✓ Documents tendances: {trending_count}\")\n    collections_count = len(settings.sample_documents.FEATURED_COLLECTIONS)\n    print(f\"   ✓ Collections: {collections_count}\")\n    authors_count = len(settings.sample_documents.FEATURED_AUTHORS)",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "check_env_loading",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def check_env_loading():\n    \"\"\"Vérifie que .env est chargé (s'il existe)\"\"\"\n    print(\"\\n✅ Vérification du fichier .env...\")\n    env_path = Path('.env')\n    if env_path.exists():\n        print(f\"   ✓ Fichier .env trouvé\")\n        with open(env_path) as f:\n            lines = [l.strip() for l in f if l.strip() and not l.startswith('#')]\n            print(f\"   ✓ {len(lines)} variables d'environnement\")\n    else:",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "display_summary",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def display_summary(settings):\n    \"\"\"Affiche un résumé des stats\"\"\"\n    print(\"\\n\" + \"=\"*60)\n    print(\"📊 RÉSUMÉ DE LA CONFIGURATION\")\n    print(\"=\"*60)\n    print(f\"\\n🏢 Application: {settings.app.APP_NAME} v{settings.app.APP_VERSION}\")\n    print(f\"🌐 Serveur: {settings.server.HOST}:{settings.server.PORT}\")\n    print(f\"💾 BD: {settings.database.DATABASE_URL}\")\n    print(f\"🎨 Couleur primaire: {settings.colors.PRIMARY}\")\n    print(f\"📚 Disciplines: {len(settings.disciplines.DISCIPLINES)}\")",
+        "detail": "validate_config",
+        "documentation": {}
+    },
+    {
+        "label": "main",
+        "kind": 2,
+        "importPath": "validate_config",
+        "description": "validate_config",
+        "peekOfCode": "def main():\n    \"\"\"Exécute toutes les vérifications\"\"\"\n    print(\"\\n\" + \"=\"*60)\n    print(\"🔍 VALIDATION DE LA CONFIGURATION CENTRALISÉE\")\n    print(\"=\"*60 + \"\\n\")\n    # Imports\n    settings = check_config_imports()\n    if not settings:\n        print(\"\\n❌ Impossible de charger les settings\")\n        sys.exit(1)",
+        "detail": "validate_config",
         "documentation": {}
     }
 ]

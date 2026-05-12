@@ -1,0 +1,622 @@
+{% extends "base.html" %} {% block content %} {# ---- SPLIT-SCREEN : 50/50 par
+défaut dès "md" (tablette) ---- #}
+<div class="min-h-screen flex flex-col md:flex-row">
+  {# ---------------------- PANEL GAUCHE : texte & progression
+  ---------------------- #}
+  <div
+    class="w-full md:w-1/2 bg-primary flex flex-col justify-between px-6 py-10 md:px-10 lg:px-14 md:py-12 relative overflow-hidden"
+  >
+    {# Décors doux en arrière-plan #}
+    <div
+      class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-white/5 pointer-events-none"
+    ></div>
+    <div
+      class="absolute bottom-10 right-[-60px] w-72 h-72 rounded-full bg-accent-green/10 pointer-events-none"
+    ></div>
+
+    {# Logo / identité éditoriale #}
+    <div class="relative z-10">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 text-white font-bold text-xl"
+      >
+        <span class="text-2xl">{{ app_logo }}</span>
+        <span>{{ app_name }}</span>
+      </a>
+    </div>
+
+    {# Contenu informatif contextuel (selon étape) #}
+    <div class="relative z-10 my-auto py-8">
+      {% if step == "set_password" %} {# ---- ÉTAPE 2 : finalisation du mot de
+      passe ---- #}
+      <div
+        class="inline-flex items-center gap-2 bg-white/10 text-accent-green-light text-xs font-semibold px-3 py-1.5 rounded-full mb-6 backdrop-blur-sm"
+      >
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 512 512">
+          <path
+            d="M256 48a208 208 0 1 1 0 416A208 208 0 1 1 256 48zm0 464A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209c9.4-9.4 9.4-24.6 0-33.9s-24.6-9.4-33.9 0l-111 111-47-47c-9.4-9.4-24.6-9.4-33.9 0s-9.4 24.6 0 33.9l64 64c9.4 9.4 24.6 9.4 33.9 0L369 209z"
+          />
+        </svg>
+        Email vérifié
+      </div>
+      <h1 class="text-white font-light text-4xl lg:text-5xl leading-tight mb-4">
+        Plus qu'une<br />
+        <span class="font-bold">étape</span>
+      </h1>
+      <p class="text-white/70 text-base leading-relaxed max-w-sm">
+        Votre adresse est confirmée. Choisissez un mot de passe sécurisé pour
+        accéder à toutes nos ressources académiques.
+      </p>
+      <div class="mt-10 flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-6 h-6 rounded-full bg-accent-green flex items-center justify-center"
+          >
+            <svg
+              class="w-3 h-3 text-white"
+              fill="currentColor"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"
+              />
+            </svg>
+          </div>
+          <span class="text-white/90 text-sm">Informations personnelles</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-6 h-6 rounded-full bg-accent-green flex items-center justify-center"
+          >
+            <svg
+              class="w-3 h-3 text-white"
+              fill="currentColor"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z"
+              />
+            </svg>
+          </div>
+          <span class="text-white/90 text-sm">Email confirmé</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-6 h-6 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center"
+          >
+            <span class="text-white text-xs font-bold">3</span>
+          </div>
+          <span class="text-white font-semibold text-sm">Mot de passe</span>
+        </div>
+      </div>
+      {% else %} {# ---- ÉTAPE 1 : inscription initiale ---- #}
+      <h1 class="text-white font-light text-4xl lg:text-5xl leading-tight mb-5">
+        Accédez à<br />
+        <span class="font-bold">des milliers</span><br />
+        de ressources
+      </h1>
+      <p class="text-white/70 text-base leading-relaxed max-w-sm mb-9">
+        Revues, ouvrages et articles sélectionnés par nos experts.
+      </p>
+      <ul class="flex flex-col gap-5">
+        <li class="flex gap-3">
+          <div
+            class="w-8 h-8 rounded-full bg-accent-green/20 flex items-center justify-center shrink-0"
+          >
+            <svg
+              class="w-4 h-4 text-accent-green-light"
+              fill="currentColor"
+              viewBox="0 0 512 512"
+            >
+              <path
+                d="M160 96a96 96 0 1 1 192 0A96 96 0 1 1 160 96zm80 152l0 264-48.4-24.2c-20.9-10.4-43.5-17-66.8-19.3l-96-9.6C12.5 457.2 0 443.5 0 427L0 224c0-17.7 14.3-32 32-32l30.3 0c63.8 0 125.8 19.7 178.7 55zm32 264l0-264c52.9-35.3 114.9-55 178.7-55l30.3 0c17.7 0 32 14.3 32 32l0 203c0 16.4-12.5 30.2-28.8 31.8l-96 9.6c-23.3 2.3-45.9 8.9-66.8 19.3L272 512z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-white font-semibold text-sm">Catalogue complet</p>
+            <p class="text-white/60 text-xs">Revues, ouvrages, dossiers</p>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <div
+            class="w-8 h-8 rounded-full bg-accent-green/20 flex items-center justify-center"
+          >
+            <svg
+              class="w-4 h-4 text-accent-green-light"
+              fill="currentColor"
+              viewBox="0 0 576 512"
+            >
+              <path
+                d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-white font-semibold text-sm">Collections curées</p>
+            <p class="text-white/60 text-xs">Sélections éditoriales</p>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <div
+            class="w-8 h-8 rounded-full bg-accent-green/20 flex items-center justify-center"
+          >
+            <svg
+              class="w-4 h-4 text-accent-green-light"
+              fill="currentColor"
+              viewBox="0 0 448 512"
+            >
+              <path
+                d="M144 144l0 48 160 0 0-48c0-44.2-35.8-80-80-80s-80 35.8-80 80zM80 192l0-48C80 64.5 144.5 0 224 0s144 64.5 144 144l0 48 16 0c35.3 0 64 28.7 64 64l0 192c0 35.3-28.7 64-64 64L64 512c-35.3 0-64-28.7-64-64L0 256c0-35.3 28.7-64 64-64l16 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <p class="text-white font-semibold text-sm">Accès sécurisé</p>
+            <p class="text-white/60 text-xs">Données protégées</p>
+          </div>
+        </li>
+      </ul>
+      <div class="mt-10 flex flex-col gap-3">
+        <div class="flex items-center gap-3">
+          <div
+            class="w-6 h-6 rounded-full bg-white/20 border-2 border-white/40 flex items-center justify-center"
+          >
+            <span class="text-white text-xs font-bold">1</span>
+          </div>
+          <span class="text-white font-semibold text-sm">Vos informations</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-6 h-6 rounded-full bg-white/10 border border-white/20 flex items-center justify-center"
+          >
+            <span class="text-white/50 text-xs">2</span>
+          </div>
+          <span class="text-white/50 text-sm">Confirmer votre email</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div
+            class="w-6 h-6 rounded-full bg-white/10 border border-white/20 flex items-center justify-center"
+          >
+            <span class="text-white/50 text-xs">3</span>
+          </div>
+          <span class="text-white/50 text-sm">Choisir votre mot de passe</span>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+
+    {# Lien de connexion (mobile/desktop) #}
+    <div class="relative z-10 mt-6">
+      <p class="text-white/60 text-sm">
+        Déjà inscrit ?
+        <a
+          href="/auth/connexion"
+          class="text-white font-bold hover:underline transition"
+          >Se connecter</a
+        >
+      </p>
+    </div>
+  </div>
+
+  {# ---------------------- PANEL DROIT : formulaire (doux / aéré)
+  ---------------------- #}
+  <div
+    class="w-full md:w-1/2 bg-neutral-light flex flex-col justify-center px-6 py-10 md:px-10 lg:px-14"
+  >
+    <div class="max-w-md w-full mx-auto">
+      {# --- ÉTAT : email de confirmation envoyé --- #} {% if success and step
+      != "set_password" %}
+      <div class="text-center py-6">
+        <div
+          class="w-16 h-16 rounded-full bg-accent-green/15 flex items-center justify-center mx-auto mb-5"
+        >
+          <svg
+            class="w-8 h-8 text-accent-green"
+            fill="currentColor"
+            viewBox="0 0 512 512"
+          >
+            <path
+              d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48L48 64zM0 176L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-208L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"
+            />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">
+          Vérifiez vos emails
+        </h2>
+        <p class="text-gray-500 text-sm leading-relaxed mb-5">
+          Un lien de confirmation a été envoyé à<br /><span
+            class="font-semibold text-gray-800"
+            >{{ old.email | default('votre adresse') }}</span
+          >
+        </p>
+        <div
+          class="bg-white/70 border border-gray-100 rounded-2xl p-5 text-left mb-6 shadow-sm"
+        >
+          <p class="text-xs text-gray-500 leading-5">
+            📬 Cliquez sur le lien dans l'email pour confirmer votre adresse.
+            Vous serez ensuite invité à créer votre mot de passe.<br /><br /><span
+              class="text-gray-400"
+              >Le lien expire dans
+              <strong class="text-gray-600">24 heures</strong>.</span
+            >
+          </p>
+        </div>
+        <p class="text-xs text-gray-400">
+          Email non reçu ?
+          <a
+            href="/auth/inscription"
+            class="text-primary font-semibold hover:underline"
+            >Réessayer</a
+          >
+          ou vérifiez vos spams.
+        </p>
+      </div>
+
+      {# --- ÉTAPE 2 : définir mot de passe (après clic email) --- #} {% elif
+      step == "set_password" %}
+      <div class="mb-8 text-center md:text-left">
+        <h2 class="text-2xl font-bold text-gray-900 mb-2">
+          Choisissez votre mot de passe
+        </h2>
+        <p class="text-gray-500 text-sm">
+          8+ caractères, une majuscule, un chiffre.
+        </p>
+      </div>
+      {% if errors and errors.global %}
+      <div
+        class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700"
+      >
+        {{ errors.global }}
+      </div>
+      {% endif %}
+      <form
+        method="POST"
+        action="/set-password"
+        novalidate
+        class="space-y-6"
+      >
+        <input type="hidden" name="token" value="{{ token }}" />
+        {{ csrf_token() if csrf_token is defined }}
+        <div class="relative" x-data="{ show: false }">
+          <input
+            :type="show ? 'text' : 'password'"
+            id="password"
+            name="password"
+            autocomplete="new-password"
+            required
+            class="block w-full font-medium text-gray-900 border rounded-3xl px-4 py-3 bg-white peer outline-none transition-all shadow-sm focus:ring-2 focus:ring-primary/20 {% if errors and errors.password %}border-red-400 focus:border-red-500{% else %}border-gray-300 focus:border-primary{% endif %}"
+          />
+          <label
+            for="password"
+            class="px-2 absolute start-3 bg-white transition-all duration-200 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-primary -top-2.5 text-xs text-gray-500"
+            >Mot de passe *</label
+          >
+          <button
+            type="button"
+            @click="show = !show"
+            class="absolute right-3 inset-y-0 flex items-center text-gray-400 hover:text-primary"
+          >
+            <template x-if="!show"
+              ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 576 512">
+                <path
+                  d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"
+                /></svg></template
+            ><template x-if="show"
+              ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 640 512">
+                <path
+                  d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c8.4-19.3 10.6-41.4 4.8-63.3c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zM373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5L373 389.9z"
+                /></svg
+            ></template>
+          </button>
+          <div class="mt-2 pl-1">
+            <div class="flex gap-1 h-1" id="strength-bar">
+              <div class="flex-1 rounded-full bg-gray-200" id="bar-1"></div>
+              <div class="flex-1 rounded-full bg-gray-200" id="bar-2"></div>
+              <div class="flex-1 rounded-full bg-gray-200" id="bar-3"></div>
+              <div class="flex-1 rounded-full bg-gray-200" id="bar-4"></div>
+            </div>
+            <p class="text-xs mt-0.5 text-gray-400" id="strength-label"></p>
+          </div>
+          {% if errors and errors.password %}
+          <p class="mt-1 text-xs text-red-600">{{ errors.password }}</p>
+          {% endif %}
+        </div>
+        <div class="relative" x-data="{ show: false }">
+          <input
+            :type="show ? 'text' : 'password'"
+            id="password_confirmation"
+            name="password_confirmation"
+            autocomplete="new-password"
+            required
+            class="block w-full font-medium text-gray-900 border rounded-3xl px-4 py-3 bg-white peer outline-none transition-all shadow-sm {% if errors and errors.password_confirmation %}border-red-400{% else %}border-gray-300 focus:border-primary{% endif %}"
+          />
+          <label
+            for="password_confirmation"
+            class="px-2 absolute start-3 bg-white transition-all peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-primary -top-2.5 text-xs text-gray-500"
+            >Confirmer le mot de passe *</label
+          >
+          <button
+            type="button"
+            @click="show = !show"
+            class="absolute right-3 inset-y-0 flex items-center text-gray-400 hover:text-primary"
+          >
+            <template x-if="!show"
+              ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 576 512">
+                <path
+                  d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM144 256a144 144 0 1 1 288 0 144 144 0 1 1 -288 0zm144-64c0 35.3-28.7 64-64 64c-7.1 0-13.9-1.2-20.3-3.3c-5.5-1.8-11.9 1.6-11.7 7.4c.3 6.9 1.3 13.8 3.2 20.7c13.7 51.2 66.4 81.6 117.6 67.9s81.6-66.4 67.9-117.6c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3z"
+                /></svg></template
+            ><template x-if="show"
+              ><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 640 512">
+                <path
+                  d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c8.4-19.3 10.6-41.4 4.8-63.3c-11.1-41.5-47.8-69.4-88.6-71.1c-5.8-.2-9.2 6.1-7.4 11.7c2.1 6.4 3.3 13.2 3.3 20.3c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zM373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5L373 389.9z"
+                /></svg
+            ></template>
+          </button>
+          {% if errors and errors.password_confirmation %}
+          <p class="mt-1 text-xs text-red-600">
+            {{ errors.password_confirmation }}
+          </p>
+          {% endif %}
+        </div>
+        <button
+          type="submit"
+          class="w-full inline-flex justify-center items-center gap-2 bg-primary hover:bg-primary-light text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
+        >
+          Activer mon compte
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
+            <path
+              d="M443.3 267.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L393.4 240 16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l377.4 0L244.7 420.7c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l176-176z"
+            />
+          </svg>
+        </button>
+      </form>
+
+      {# --- ÉTAPE 1 : formulaire d'inscription (sans confirmation email) --- #}
+      {% else %}
+      <div class="mb-8 text-center md:text-left">
+        <h2 class="text-2xl font-bold text-gray-900 mb-1">Créer un compte</h2>
+        <p class="text-gray-500 text-sm">
+          Déjà inscrit ?
+          <a
+            href="/auth/connexion"
+            class="text-primary font-semibold hover:underline"
+            >Se connecter</a
+          >
+        </p>
+      </div>
+      {% if errors and errors.global %}
+      <div
+        class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl text-sm text-red-700"
+      >
+        {{ errors.global }}
+      </div>
+      {% endif %}
+      <form method="POST" action="/inscription" novalidate class="space-y-6">
+        {{ csrf_token() if csrf_token is defined }}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div class="relative">
+            <input
+              type="text"
+              id="prenom"
+              name="prenom"
+              autocomplete="given-name"
+              value="{{ old.prenom | default('') }}"
+              required
+              class="block w-full font-medium text-gray-900 border rounded-3xl px-4 py-3 bg-white peer outline-none transition-all shadow-sm focus:ring-2 focus:ring-primary/20 {% if errors and errors.prenom %}border-red-400{% else %}border-gray-300 focus:border-primary{% endif %}"
+            />
+            <label
+              for="prenom"
+              class="px-2 absolute start-3 bg-white transition-all duration-200 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-primary {% if old.prenom %}-top-2.5 text-xs text-gray-500{% else %}top-3 text-gray-400{% endif %}"
+              >Prénom *</label
+            >
+            {% if errors and errors.prenom %}
+            <p class="mt-1 text-xs text-red-600">{{ errors.prenom }}</p>
+            {% endif %}
+          </div>
+          <div class="relative">
+            <input
+              type="text"
+              id="nom"
+              name="nom"
+              autocomplete="family-name"
+              value="{{ old.nom | default('') }}"
+              required
+              class="block w-full font-medium text-gray-900 border rounded-3xl px-4 py-3 bg-white peer outline-none transition-all shadow-sm focus:ring-2 focus:ring-primary/20 {% if errors and errors.nom %}border-red-400{% else %}border-gray-300 focus:border-primary{% endif %}"
+            />
+            <label
+              for="nom"
+              class="px-2 absolute start-3 bg-white transition-all duration-200 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-primary {% if old.nom %}-top-2.5 text-xs text-gray-500{% else %}top-3 text-gray-400{% endif %}"
+              >Nom *</label
+            >
+            {% if errors and errors.nom %}
+            <p class="mt-1 text-xs text-red-600">{{ errors.nom }}</p>
+            {% endif %}
+          </div>
+        </div>
+        <div class="relative">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            autocomplete="username"
+            value="{{ old.username | default('') }}"
+            required
+            class="block w-full font-medium text-gray-900 border rounded-3xl px-4 py-3 bg-white peer outline-none transition-all shadow-sm focus:ring-2 focus:ring-primary/20 {% if errors and errors.username %}border-red-400{% else %}border-gray-300 focus:border-primary{% endif %}"
+          />
+          <label
+            for="username"
+            class="px-2 absolute start-3 bg-white transition-all duration-200 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-primary {% if old.username %}-top-2.5 text-xs text-gray-500{% else %}top-3 text-gray-400{% endif %}"
+            >Nom d'utilisateur *</label
+          >
+          <p class="mt-1 text-xs text-gray-400 pl-1">
+            Lettres, chiffres, - et _
+          </p>
+          {% if errors and errors.username %}
+          <p class="mt-1 text-xs text-red-600">{{ errors.username }}</p>
+          {% endif %}
+        </div>
+        <div class="relative">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="email"
+            value="{{ old.email | default('') }}"
+            required
+            class="block w-full font-medium text-gray-900 border rounded-3xl px-4 py-3 bg-white peer outline-none transition-all shadow-sm focus:ring-2 focus:ring-primary/20 {% if errors and errors.email %}border-red-400{% else %}border-gray-300 focus:border-primary{% endif %}"
+          />
+          <label
+            for="email"
+            class="px-2 absolute start-3 bg-white transition-all duration-200 peer-placeholder-shown:top-3 peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-focus:-top-2.5 peer-focus:text-xs peer-focus:text-primary {% if old.email %}-top-2.5 text-xs text-gray-500{% else %}top-3 text-gray-400{% endif %}"
+            >Adresse e-mail *</label
+          >
+          <p class="mt-1 text-xs text-gray-400 pl-1">
+            Un email de confirmation vous sera envoyé
+          </p>
+          {% if errors and errors.email %}
+          <p class="mt-1 text-xs text-red-600">{{ errors.email }}</p>
+          {% endif %}
+        </div>
+
+        {# PLUS AUCUN CHAMP "CONFIRMER L'EMAIL" — suppression totale #}
+        <hr class="border-gray-200/70" />
+        <label class="flex items-start gap-3 cursor-pointer group">
+          <input
+            type="checkbox"
+            name="cgu"
+            id="cgu"
+            value="1"
+            required
+            {%
+            if
+            old.cgu
+            %}checked{%
+            endif
+            %}
+            class="mt-0.5 w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary focus:ring-offset-0 shrink-0"
+          />
+          <span
+            class="text-sm leading-5 text-gray-600 group-hover:text-gray-900 transition-colors"
+            >J'accepte les
+            <a
+              href="/conditions-utilisation"
+              class="text-primary font-semibold hover:underline"
+              >conditions d'utilisation</a
+            >
+            et la
+            <a
+              href="/confidentialite"
+              class="text-primary font-semibold hover:underline"
+              >politique de confidentialité</a
+            >
+            *</span
+          >
+        </label>
+        {% if errors and errors.cgu %}
+        <p class="mt-0.5 text-xs text-red-600 pl-7">{{ errors.cgu }}</p>
+        {% endif %}
+
+        <label class="flex items-start gap-3 cursor-pointer group">
+          <input
+            type="checkbox"
+            name="newsletter"
+            id="newsletter"
+            value="1"
+            {%
+            if
+            old.newsletter
+            %}checked{%
+            endif
+            %}
+            class="mt-0.5 w-4 h-4 rounded border-gray-300 text-primary focus:ring-primary focus:ring-offset-0 shrink-0"
+          />
+          <span
+            class="text-sm leading-5 text-gray-500 group-hover:text-gray-700 transition-colors"
+            >Je souhaite recevoir les recommandations et la newsletter</span
+          >
+        </label>
+
+        <button
+          type="submit"
+          class="w-full inline-flex justify-center items-center gap-2 bg-primary hover:bg-primary-light text-white font-semibold text-sm px-6 py-3.5 rounded-full transition-all shadow-md hover:shadow-lg active:scale-[0.98]"
+        >
+          Créer mon compte
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 448 512">
+            <path
+              d="M443.3 267.3c6.2-6.2 6.2-16.4 0-22.6l-176-176c-6.2-6.2-16.4-6.2-22.6 0s-6.2 16.4 0 22.6L393.4 240 16 240c-8.8 0-16 7.2-16 16s7.2 16 16 16l377.4 0L244.7 420.7c-6.2 6.2-6.2 16.4 0 22.6s16.4 6.2 22.6 0l176-176z"
+            />
+          </svg>
+        </button>
+
+        <div class="relative my-2">
+          <div class="absolute inset-0 flex items-center">
+            <div class="w-full border-t border-gray-200"></div>
+          </div>
+          <div class="relative flex justify-center">
+            <span
+              class="bg-neutral-light px-3 text-xs text-gray-400 font-medium"
+              >ou</span
+            >
+          </div>
+        </div>
+        <a
+          href="#"
+          class="w-full inline-flex justify-center items-center gap-2 border border-gray-300 hover:border-primary text-gray-600 hover:text-primary font-medium text-sm px-4 py-3 rounded-full transition-all hover:shadow-sm"
+        >
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 512 512">
+            <path
+              d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-8.5 2.4-16.6 5.7-24.1 9.7c-15.5 8.5-28.3 21.3-36.3 37.5C-1.5 487 2.8 512 24 512l464 0c21.2 0 25.5-25 20.4-44.5c-8-16.2-20.8-29-36.3-37.5c-7.5-4.1-15.6-7.3-24.1-9.7L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192z"
+            />
+          </svg>
+          Accès institutions</a
+        >
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{# --- Indicateur de force du mot de passe (step 2) --- #}
+<script>
+  (function () {
+    const input = document.getElementById("password");
+    if (!input) return;
+    const bars = [1, 2, 3, 4].map((i) => document.getElementById("bar-" + i));
+    const label = document.getElementById("strength-label");
+    if (!bars[0]) return;
+    const levels = [
+      { color: "bg-red-500", text: "Trop court", cls: "text-red-500" },
+      { color: "bg-orange-400", text: "Faible", cls: "text-orange-400" },
+      { color: "bg-yellow-400", text: "Moyen", cls: "text-yellow-500" },
+      { color: "bg-green-500", text: "Fort", cls: "text-green-600" },
+    ];
+    function score(v) {
+      let s = 0;
+      if (v.length >= 8) s++;
+      if (v.length >= 12) s++;
+      if (/[A-Z]/.test(v) && /[0-9]/.test(v)) s++;
+      if (/[^A-Za-z0-9]/.test(v)) s++;
+      return Math.min(s, 4);
+    }
+    input.addEventListener("input", function () {
+      const v = this.value;
+      if (!v) {
+        bars.forEach((b) => (b.className = "flex-1 rounded-full bg-gray-200"));
+        if (label) label.textContent = "";
+        return;
+      }
+      const s = score(v);
+      const lvl = levels[Math.max(0, s - 1)];
+      bars.forEach((b, i) => {
+        b.className =
+          "flex-1 rounded-full " + (i < s ? lvl.color : "bg-gray-200");
+      });
+      if (label) {
+        label.textContent = lvl.text;
+        label.className = "text-xs mt-0.5 " + lvl.cls;
+      }
+    });
+  })();
+</script>
+{% endblock %}

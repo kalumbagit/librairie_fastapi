@@ -1,104 +1,139 @@
-from sqlalchemy import Column, Integer, String, Text, Float, Boolean, Date, ForeignKey, Table,DateTime
-from sqlalchemy.orm import relationship
-from app.infrastructure.database import Base
-from datetime import datetime
+"""
+models.py
+=========
+Modèles SQLAlchemy de l'application Bibliothèque Numérique.
 
-# Table d'association many-to-many entre document et tag
-document_tag = Table(
-    "document_tag",
-    Base.metadata,
-    Column("document_id", Integer, ForeignKey("documents.id")),
-    Column("tag_id", Integer, ForeignKey("tags.id")),
+Organisation :
+    SECTION 1 — Authentification & Utilisateurs  (actif)
+    SECTION 2 — Catalogue documentaire           (à venir)
+    SECTION 3 — Tags & Taxonomie                 (à venir)
+
+Chaque section est autonome et peut être activée indépendamment.
+"""
+
+from datetime import datetime, timezone
+
+from sqlalchemy import (
+    Boolean, Column, DateTime, ForeignKey,
+    Integer, String, Table, Text,
 )
+from sqlalchemy.orm import relationship
 
-class Collection(Base):
-    __tablename__ = "collections"
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, unique=True, index=True)
-    description = Column(Text, nullable=True)
-    slug = Column(String, unique=True, index=True)
-    documents = relationship("Document", back_populates="collection")
-
-class Author(Base):
-    __tablename__ = "authors"
-    id = Column(Integer, primary_key=True, index=True)
-    first_name = Column(String)
-    last_name = Column(String)
-    bio = Column(Text, nullable=True)
-    documents = relationship("Document", back_populates="author")
-
-class Tag(Base):
-    __tablename__ = "tags"
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, unique=True, index=True)
-    documents = relationship("Document", secondary=document_tag, back_populates="tags")
-
-class Document(Base):
-    __tablename__ = "documents"
-    id = Column(Integer, primary_key=True, index=True)
-    title = Column(String, index=True)
-    subtitle = Column(String, nullable=True)
-    description = Column(Text, nullable=True)
-    cover_url = Column(String, nullable=True)
-    pdf_url = Column(String, nullable=True)
-    date_publication = Column(Date, nullable=True)
-    pages = Column(Integer, nullable=True)
-    isbn = Column(String, unique=True, nullable=True)
-    language = Column(String, default="Français")
-    publisher = Column(String, nullable=True)
-    rating_avg = Column(Float, default=0.0)
-    rating_count = Column(Integer, default=0)
-    available = Column(Boolean, default=True)
-    download_count = Column(Integer, default=0)
-    view_count = Column(Integer, default=0)
-    
-    # Clés étrangères
-    author_id = Column(Integer, ForeignKey("authors.id"))
-    collection_id = Column(Integer, ForeignKey("collections.id"), nullable=True)
-    
-    # Relations
-    author = relationship("Author", back_populates="documents")
-    collection = relationship("Collection", back_populates="documents")
-    tags = relationship("Tag", secondary=document_tag, back_populates="documents")
+from app.infrastructure.database import Base
 
 
+# ==============================================================================
+# SECTION 1 — AUTHENTIFICATION & UTILISATEURS
+# ==============================================================================
 
-# Table d'association User <-> Role (many-to-many)
+# Table d'association User ↔ Role (many-to-many)
 user_role = Table(
     "user_role",
     Base.metadata,
-    Column("user_id", Integer, ForeignKey("users.id")),
-    Column("role_id", Integer, ForeignKey("roles.id")),
+    Column("user_id", Integer, ForeignKey("users.id"), primary_key=True),
+    Column("role_id", Integer, ForeignKey("roles.id"), primary_key=True),
 )
 
+
 class Role(Base):
+    """
+    Rôle attribué à un utilisateur (ex: "admin", "editor", "user").
+    Un utilisateur peut avoir plusieurs rôles.
+    """
     __tablename__ = "roles"
-    id = Column(Integer, primary_key=True, index=True)
-    name = Column(String, unique=True, index=True)  # "admin", "user", "editor"
-    description = Column(String, nullable=True)
-    
+
+    id          = Column(Integer, primary_key=True, index=True)
+    name        = Column(String(50), unique=True, index=True, nullable=False)
+    description = Column(String(255), nullable=True)
+
+    # Relation inverse vers User
     users = relationship("User", secondary=user_role, back_populates="roles")
 
+    def __repr__(self) -> str:
+        return f"<Role name={self.name!r}>"
+
+
 class User(Base):
+    """
+    Compte utilisateur de la plateforme.
+
+    Champs notables :
+        is_active    → False = compte désactivé (sans suppression)
+        is_verified  → True  = email confirmé
+        last_login   → mis à jour à chaque connexion réussie
+    """
     __tablename__ = "users"
-    id = Column(Integer, primary_key=True, index=True)
-    email = Column(String, unique=True, index=True, nullable=False)
-    username = Column(String, unique=True, index=True, nullable=False)
-    hashed_password = Column(String, nullable=False)
-    full_name = Column(String, nullable=True)
-    is_active = Column(Boolean, default=True)
-    is_verified = Column(Boolean, default=False)
-    created_at = Column(DateTime, default=datetime.utcnow)
-    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
-    last_login = Column(DateTime, nullable=True)
-    
-    # Relation many-to-many avec rôles
+
+    id              = Column(Integer, primary_key=True, index=True)
+    email           = Column(String(255), unique=True, index=True, nullable=False)
+    username        = Column(String(100), unique=True, index=True, nullable=False)
+    hashed_password = Column(String(255), nullable=False)
+    full_name       = Column(String(200), nullable=True)
+
+    # Statuts
+    is_active   = Column(Boolean, default=True,  nullable=False)
+    is_verified = Column(Boolean, default=False, nullable=False)
+
+    # Horodatages (timezone-aware)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+    updated_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc),
+                        onupdate=lambda: datetime.now(timezone.utc), nullable=False)
+    last_login = Column(DateTime(timezone=True), nullable=True)
+
+    # Rôles
     roles = relationship("Role", secondary=user_role, back_populates="users")
 
-# Optionnel : table pour stocker les tokens JWT blacklistés (logout)
+    # dans User
+    sessions = relationship("UserSession", back_populates="user")
+
+    def __repr__(self) -> str:
+        return f"<User email={self.email!r} active={self.is_active}>"
+
+
 class TokenBlacklist(Base):
+    """
+    Tokens JWT révoqués (stockés après déconnexion explicite).
+
+    Le champ `jti` (JWT ID) est l'identifiant unique du token.
+    Une tâche de nettoyage périodique peut supprimer les entrées
+    dont `expires_at` est dépassé.
+    """
     __tablename__ = "token_blacklist"
-    id = Column(Integer, primary_key=True, index=True)
-    jti = Column(String, unique=True, index=True)  # JWT ID
-    expires_at = Column(DateTime)
-    created_at = Column(DateTime, default=datetime.utcnow)
+
+    id         = Column(Integer, primary_key=True, index=True)
+    jti        = Column(String(255), unique=True, index=True, nullable=False)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc), nullable=False)
+
+    def __repr__(self) -> str:
+        return f"<TokenBlacklist jti={self.jti!r}>"
+
+class UserSession(Base):
+    __tablename__ = "user_sessions"
+
+    id = Column(String(64), primary_key=True, index=True)   # session_id (UUID)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    created_at = Column(DateTime(timezone=True), default=datetime.utcnow)
+    expires_at = Column(DateTime(timezone=True), nullable=False)
+    last_activity = Column(DateTime(timezone=True), default=datetime.utcnow)
+    ip_address = Column(String(45), nullable=True)
+    user_agent = Column(String(256), nullable=True)
+    is_revoked = Column(Boolean, default=False)
+
+    user = relationship("User", back_populates="sessions")
+
+# ==============================================================================
+# SECTION 2 — CATALOGUE DOCUMENTAIRE  (à venir)
+# ==============================================================================
+
+# class Collection(Base): ...
+# class Author(Base):     ...
+# class Document(Base):   ...
+
+
+# ==============================================================================
+# SECTION 3 — TAGS & TAXONOMIE  (à venir)
+# ==============================================================================
+
+# class Tag(Base):        ...
+# document_tag = Table(...)
